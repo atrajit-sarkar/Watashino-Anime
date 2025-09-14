@@ -70,12 +70,10 @@
                 <div class="party-video-section">
                     <div class="synchronized-player">
                         <div class="player-wrapper">
-                            <iframe id="party-video-player" 
-                                    src="" 
-                                    frameborder="0" 
-                                    allowfullscreen
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-                            </iframe>
+                            <video id="party-video-player" crossorigin="anonymous" playsinline>
+                                <source id="party-video-source" src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
                             <div class="sync-indicator" id="sync-indicator">
                                 <i class="fas fa-sync-alt"></i>
                                 <span>Synced</span>
@@ -235,6 +233,9 @@
                 this.currentVideoTime = 0;
                 this.isPlaying = false;
                 this.isSynced = true;
+                this.partyUnsub = null;
+                this.chatUnsub = null;
+                this.videoEl = null;
                 this.init();
             }
 
@@ -242,30 +243,17 @@
                 this.loadPartyFromURL();
                 this.setupEventListeners();
                 this.initializeVideo();
-                this.loadParticipants();
-                this.loadChatHistory();
+                this.subscribeToParty();
+                this.subscribeToChat();
                 this.startSyncCheck();
             }
 
             loadPartyFromURL() {
                 const urlParams = new URLSearchParams(window.location.search);
-                this.partyId = urlParams.get('id') || 'party_demo';
-                
-                // Mock party data
-                const partyData = {
-                    id: this.partyId,
-                    title: 'Demon Slayer Episode 12',
-                    anime: 'Demon Slayer: Kimetsu no Yaiba',
-                    episode: 12,
-                    host: 'AnimeNinja',
-                    hostId: 'user_host',
-                    currentTime: 0,
-                    isPlaying: false,
-                    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'
-                };
-
-                this.updatePartyDisplay(partyData);
-                this.checkHostStatus();
+                this.partyId = urlParams.get('id');
+                if (!this.partyId) {
+                    window.authManager?.showNotification('Missing party id', 'error');
+                }
             }
 
             updatePartyDisplay(partyData) {
@@ -273,13 +261,15 @@
                 document.getElementById('host-name').textContent = partyData.host;
                 
                 // Load video
-                const videoPlayer = document.getElementById('party-video-player');
-                videoPlayer.src = partyData.videoUrl;
+                const srcEl = document.getElementById('party-video-source');
+                srcEl.src = partyData.videoUrl || '';
+                this.videoEl?.load();
             }
 
             checkHostStatus() {
-                // In real app, check if current user is the host
-                this.isHost = window.authManager?.getUserProfile()?.uid === 'user_host';
+                // Host is the creator of the party
+                const uid = window.authManager?.getCurrentUser()?.uid;
+                this.isHost = uid && this._currentParty && this._currentParty.host === uid;
                 
                 if (this.isHost) {
                     document.querySelectorAll('.host-only').forEach(el => {
@@ -312,21 +302,73 @@
             }
 
             initializeVideo() {
-                // Set up video synchronization
-                const videoPlayer = document.getElementById('party-video-player');
-                
-                // Mock video events
-                this.simulateVideoEvents();
+                this.videoEl = document.getElementById('party-video-player');
+                if (!this.videoEl) return;
+                this.videoEl.addEventListener('timeupdate', () => {
+                    this.currentVideoTime = Math.floor(this.videoEl.currentTime);
+                    this.updateProgressDisplay();
+                });
+                this.videoEl.addEventListener('play', () => {
+                    this.isPlaying = true;
+                });
+                this.videoEl.addEventListener('pause', () => {
+                    this.isPlaying = false;
+                });
             }
 
-            simulateVideoEvents() {
-                // Simulate video time updates
-                setInterval(() => {
-                    if (this.isPlaying) {
-                        this.currentVideoTime += 1;
+            subscribeToParty() {
+                if (!this.partyId || !window.firebaseDb) return;
+                if (this.partyUnsub) this.partyUnsub();
+                const ref = window.firebaseDb.collection('watchParties').doc(this.partyId);
+                this.partyUnsub = ref.onSnapshot((doc) => {
+                    if (!doc.exists) return;
+                    const data = { id: doc.id, ...doc.data() };
+                    this._currentParty = data;
+                    const title = data.title || `${data.anime || 'Anime'} Episode ${data.episode || ''}`;
+                    this.updatePartyDisplay({ title, host: data.hostName || 'Host', videoUrl: data.videoUrl });
+                    // Participants
+                    this.participants = (data.participants || []).map(uid => ({
+                        id: uid,
+                        name: uid === data.host ? (data.hostName || 'Host') : 'Participant',
+                        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=50&h=50&fit=crop&crop=face&seed=' + uid,
+                        isHost: uid === data.host,
+                        status: 'online'
+                    }));
+                    this.updateParticipantsDisplay();
+                    // Sync state
+                    if (typeof data.currentTime === 'number') {
+                        const drift = Math.abs((this.videoEl?.currentTime || 0) - data.currentTime);
+                        if (drift > 1.0 && this.videoEl) {
+                            this.videoEl.currentTime = data.currentTime;
+                        }
+                        this.currentVideoTime = Math.floor(data.currentTime);
                         this.updateProgressDisplay();
                     }
-                }, 1000);
+                    if (typeof data.isPlaying === 'boolean' && this.videoEl) {
+                        if (data.isPlaying && this.videoEl.paused) this.videoEl.play().catch(()=>{});
+                        if (!data.isPlaying && !this.videoEl.paused) this.videoEl.pause();
+                        this.isPlaying = data.isPlaying;
+                        const playPauseBtn = document.getElementById('play-pause-btn');
+                        const icon = playPauseBtn.querySelector('i');
+                        icon.className = this.isPlaying ? 'fas fa-pause' : 'fas fa-play';
+                    }
+                    this.checkHostStatus();
+                });
+            }
+
+            subscribeToChat() {
+                if (!this.partyId || !window.firebaseDb) return;
+                if (this.chatUnsub) this.chatUnsub();
+                const ref = window.firebaseDb.collection('watchParties').doc(this.partyId).collection('messages').orderBy('timestamp', 'asc');
+                this.chatUnsub = ref.onSnapshot((snapshot) => {
+                    const msgs = [];
+                    snapshot.forEach(doc => msgs.push({ id: doc.id, ...doc.data() }));
+                    this.chatMessages = msgs.map(m => ({
+                        ...m,
+                        timestamp: m.timestamp?.toDate ? m.timestamp.toDate() : (m.timestamp || new Date())
+                    }));
+                    this.updateChatDisplay();
+                });
             }
 
             updateProgressDisplay() {
@@ -337,37 +379,13 @@
                 const seconds = this.currentVideoTime % 60;
                 currentTimeEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
                 
-                // Update progress bar (assuming 24:35 duration = 1475 seconds)
-                const progressPercent = (this.currentVideoTime / 1475) * 100;
+                const durationEl = document.getElementById('duration');
+                const total = Math.floor(this.videoEl?.duration || 1475);
+                const dm = Math.floor(total / 60).toString().padStart(2, '0');
+                const ds = (total % 60).toString().padStart(2, '0');
+                durationEl.textContent = `${dm}:${ds}`;
+                const progressPercent = total ? (this.currentVideoTime / total) * 100 : 0;
                 progressFill.style.width = `${progressPercent}%`;
-            }
-
-            loadParticipants() {
-                this.participants = [
-                    {
-                        id: 'user_host',
-                        name: 'AnimeNinja',
-                        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=50&h=50&fit=crop&crop=face',
-                        isHost: true,
-                        status: 'online'
-                    },
-                    {
-                        id: 'user_current',
-                        name: 'You',
-                        avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b740?w=50&h=50&fit=crop&crop=face',
-                        isHost: false,
-                        status: 'online'
-                    },
-                    {
-                        id: 'user_friend',
-                        name: 'OtakuQueen',
-                        avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face',
-                        isHost: false,
-                        status: 'online'
-                    }
-                ];
-
-                this.updateParticipantsDisplay();
             }
 
             updateParticipantsDisplay() {
@@ -390,37 +408,6 @@
                         </div>
                     </div>
                 `).join('');
-            }
-
-            loadChatHistory() {
-                this.chatMessages = [
-                    {
-                        id: 'msg_1',
-                        userId: 'user_host',
-                        userName: 'AnimeNinja',
-                        message: 'Welcome to the watch party everyone! 🎉',
-                        timestamp: new Date(Date.now() - 300000),
-                        type: 'message'
-                    },
-                    {
-                        id: 'msg_2',
-                        userId: 'user_friend',
-                        userName: 'OtakuQueen',
-                        message: 'So excited for this episode! 😍',
-                        timestamp: new Date(Date.now() - 240000),
-                        type: 'message'
-                    },
-                    {
-                        id: 'action_1',
-                        userId: 'user_host',
-                        userName: 'AnimeNinja',
-                        action: 'started the video',
-                        timestamp: new Date(Date.now() - 180000),
-                        type: 'action'
-                    }
-                ];
-
-                this.updateChatDisplay();
             }
 
             updateChatDisplay() {
@@ -468,22 +455,8 @@
                     return;
                 }
 
-                const chatMessage = {
-                    id: `msg_${Date.now()}`,
-                    userId: 'user_current',
-                    userName: 'You',
-                    message: message,
-                    timestamp: new Date(),
-                    type: 'message'
-                };
-
-                this.chatMessages.push(chatMessage);
-                this.updateChatDisplay();
-                
+                window.socialManager?.sendChatMessage(this.partyId, message);
                 chatInput.value = '';
-                
-                // In real app, broadcast to other participants
-                this.broadcastMessage(chatMessage);
             }
 
             sendReaction(emoji) {
@@ -511,51 +484,40 @@
                 }, 3000);
             }
 
-            broadcastMessage(message) {
-                // In real app, this would send to WebSocket or Firebase
-                console.log('Broadcasting message:', message);
-            }
-
             togglePlayPause() {
                 if (!this.isHost) return;
                 
-                this.isPlaying = !this.isPlaying;
-                const playPauseBtn = document.getElementById('play-pause-btn');
-                const icon = playPauseBtn.querySelector('i');
-                
-                if (this.isPlaying) {
-                    icon.className = 'fas fa-pause';
-                    this.broadcastAction('played the video');
-                } else {
-                    icon.className = 'fas fa-play';
-                    this.broadcastAction('paused the video');
-                }
+                const newState = !this.isPlaying;
+                window.firebaseDb.collection('watchParties').doc(this.partyId).update({
+                    isPlaying: newState,
+                    currentTime: Math.floor(this.videoEl?.currentTime || 0)
+                });
+                this.sendActionMessage(newState ? 'played the video' : 'paused the video');
             }
 
-            broadcastAction(action) {
-                const actionMessage = {
-                    id: `action_${Date.now()}`,
-                    userId: 'user_current',
-                    userName: 'You',
-                    action: action,
-                    timestamp: new Date(),
-                    type: 'action'
-                };
-
-                this.chatMessages.push(actionMessage);
-                this.updateChatDisplay();
+            sendActionMessage(action) {
+                window.socialManager?.sendWatchPartyAction(this.partyId, action, {});
             }
 
             requestResync() {
                 this.isSynced = false;
                 document.getElementById('sync-badge').textContent = 'Syncing...';
                 
-                // Simulate resync
-                setTimeout(() => {
-                    this.isSynced = true;
-                    document.getElementById('sync-badge').textContent = 'In Sync';
-                    window.authManager?.showNotification('Video synced successfully!', 'success');
-                }, 2000);
+                // Host publishes current time; clients adjust via onSnapshot
+                if (this.isHost && this.videoEl) {
+                    window.firebaseDb.collection('watchParties').doc(this.partyId).update({
+                        currentTime: Math.floor(this.videoEl.currentTime)
+                    }).then(() => {
+                        this.isSynced = true;
+                        document.getElementById('sync-badge').textContent = 'In Sync';
+                        window.authManager?.showNotification('Video synced successfully!', 'success');
+                    });
+                } else {
+                    setTimeout(() => {
+                        this.isSynced = true;
+                        document.getElementById('sync-badge').textContent = 'In Sync';
+                    }, 1500);
+                }
             }
 
             startSyncCheck() {

@@ -51,7 +51,7 @@
                 </div>
                 <div class="profile-info">
                     <div class="profile-avatar">
-                        <img id="profile-avatar" src="https://via.placeholder.com/120x120/ff6b6b/ffffff?text=User" alt="Profile Avatar">
+                        <img id="profile-avatar" src="../assets/img/avatar.svg" alt="Profile Avatar">
                         <button class="avatar-edit-btn" onclick="openAvatarModal()">
                             <i class="fas fa-camera"></i>
                         </button>
@@ -489,7 +489,7 @@
                         <div class="activity-feed" id="activity-feed">
                             <div class="activity-item">
                                 <div class="activity-avatar">
-                                    <img src="https://via.placeholder.com/40x40/4ecdc4/ffffff?text=F1" alt="Friend">
+                                    <img src="../assets/img/avatar-40.svg" alt="Friend">
                                 </div>
                                 <div class="activity-content">
                                     <p><strong>Friend1</strong> finished watching <strong>Demon Slayer</strong></p>
@@ -504,7 +504,7 @@
                         <div class="messages-preview" id="messages-preview">
                             <div class="message-item">
                                 <div class="message-avatar">
-                                    <img src="https://via.placeholder.com/40x40/ff6b6b/ffffff?text=A1" alt="User">
+                                    <img src="../assets/img/avatar-40.svg" alt="User">
                                 </div>
                                 <div class="message-content">
                                     <h4>AnimeFan123</h4>
@@ -866,9 +866,9 @@
             populateRecentItems() {
                 const recentItems = document.getElementById('recent-items');
                 const mockRecent = [
-                    { title: 'Demon Slayer', episode: 12, image: 'https://via.placeholder.com/60x80/ff6b35/ffffff?text=DS' },
-                    { title: 'Attack on Titan', episode: 5, image: 'https://via.placeholder.com/60x80/4169e1/ffffff?text=AOT' },
-                    { title: 'Jujutsu Kaisen', episode: 8, image: 'https://via.placeholder.com/60x80/32cd32/ffffff?text=JJK' }
+                    { title: 'Demon Slayer', episode: 12, image: '../assets/img/thumb.svg' },
+                    { title: 'Attack on Titan', episode: 5, image: '../assets/img/thumb.svg' },
+                    { title: 'Jujutsu Kaisen', episode: 8, image: '../assets/img/thumb.svg' }
                 ];
 
                 recentItems.innerHTML = mockRecent.map(item => `
@@ -885,8 +885,8 @@
             populateContinueWatching() {
                 const continueWatching = document.getElementById('continue-watching');
                 const mockContinue = [
-                    { title: 'One Piece', episode: 1000, progress: 75, image: 'https://via.placeholder.com/100x140/ff4500/ffffff?text=OP' },
-                    { title: 'Naruto', episode: 145, progress: 45, image: 'https://via.placeholder.com/100x140/ff6347/ffffff?text=Naruto' }
+                    { title: 'One Piece', episode: 1000, progress: 75, image: '../assets/img/thumb.svg' },
+                    { title: 'Naruto', episode: 145, progress: 45, image: '../assets/img/thumb.svg' }
                 ];
 
                 continueWatching.innerHTML = mockContinue.map(item => `
@@ -929,9 +929,9 @@
             populateFavorites() {
                 const favoritesGrid = document.getElementById('favorites-grid');
                 const mockFavorites = [
-                    { title: 'Demon Slayer', image: 'https://via.placeholder.com/200x280/ff6b35/ffffff?text=DS' },
-                    { title: 'Attack on Titan', image: 'https://via.placeholder.com/200x280/4169e1/ffffff?text=AOT' },
-                    { title: 'Jujutsu Kaisen', image: 'https://via.placeholder.com/200x280/32cd32/ffffff?text=JJK' }
+                    { title: 'Demon Slayer', image: '../assets/img/poster.svg' },
+                    { title: 'Attack on Titan', image: '../assets/img/poster.svg' },
+                    { title: 'Jujutsu Kaisen', image: '../assets/img/poster.svg' }
                 ];
 
                 favoritesGrid.innerHTML = mockFavorites.map(item => `
@@ -945,9 +945,9 @@
             populateSocial() {
                 const friendsList = document.getElementById('friends-list');
                 const mockFriends = [
-                    { name: 'AnimeFan123', avatar: 'https://via.placeholder.com/40x40/4ecdc4/ffffff?text=A1', status: 'online' },
-                    { name: 'OtakuMaster', avatar: 'https://via.placeholder.com/40x40/ff6b6b/ffffff?text=O1', status: 'offline' },
-                    { name: 'MangatReader', avatar: 'https://via.placeholder.com/40x40/ffe66d/ffffff?text=M1', status: 'online' }
+                    { name: 'AnimeFan123', avatar: '../assets/img/avatar-40.svg', status: 'online' },
+                    { name: 'OtakuMaster', avatar: '../assets/img/avatar-40.svg', status: 'offline' },
+                    { name: 'MangatReader', avatar: '../assets/img/avatar-40.svg', status: 'online' }
                 ];
 
                 friendsList.innerHTML = mockFriends.map(friend => `

@@ -5,23 +5,49 @@ class SocialManager {
         this.watchParties = [];
         this.notifications = [];
         this.currentUser = null;
+        this.unsubscribers = [];
+        this.friendProfileCache = new Map();
         this.init();
     }
 
     init() {
-        this.loadUserData();
+        this.setupAuthListener();
         this.setupEventListeners();
         this.initializeNotifications();
-        this.checkForWatchParties();
     }
 
-    loadUserData() {
-        if (window.authManager && window.authManager.isLoggedIn()) {
-            this.currentUser = window.authManager.getUserProfile();
-            this.loadFriends();
-            this.loadWatchParties();
-            this.loadNotifications();
-        }
+    setupAuthListener() {
+        if (!window.firebaseAuth) return;
+        const unsub = window.firebaseAuth.onAuthStateChanged(async (user) => {
+            this.clearListeners();
+            if (user) {
+                this.currentUser = { uid: user.uid, email: user.email };
+                // Load full profile if available
+                try {
+                    const doc = await window.firebaseDb.collection('users').doc(user.uid).get();
+                    if (doc.exists) {
+                        this.currentUser = { ...this.currentUser, ...doc.data() };
+                    }
+                } catch (e) { console.warn('Failed to load user profile for social:', e); }
+
+                this.loadFriends();
+                this.loadWatchParties();
+                this.loadNotifications();
+            } else {
+                this.currentUser = null;
+                this.friends = [];
+                this.watchParties = [];
+                this.notifications = [];
+                this.updateFriendsDisplay();
+                this.updateNotificationDisplay();
+            }
+        });
+        this.unsubscribers.push(unsub);
+    }
+
+    clearListeners() {
+        try { this.unsubscribers.forEach(u => { try { u(); } catch {} }); } catch {}
+        this.unsubscribers = [];
     }
 
     // Friend System
@@ -32,27 +58,22 @@ class SocialManager {
         }
 
         try {
-            // Mock Firebase operation
-            const friendRequest = {
+            const req = {
                 from: this.currentUser.uid,
                 to: userId,
-                fromName: this.currentUser.displayName,
-                toName: userName,
-                timestamp: new Date(),
+                fromName: this.currentUser.displayName || (this.currentUser.email ? this.currentUser.email.split('@')[0] : 'User'),
+                toName: userName || '',
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
                 status: 'pending'
             };
-
-            // In real app, save to Firebase
-            console.log('Sending friend request:', friendRequest);
-            
-            this.showNotification(`Friend request sent to ${userName}!`, 'success');
-            
-            // Add to notifications for the recipient (mock)
-            this.addNotification(userId, {
+            await window.firebaseDb.collection('friendRequests').add(req);
+            this.showNotification(`Friend request sent to ${userName || 'user'}!`, 'success');
+            // Create notification for recipient
+            await this.addNotification(userId, {
                 type: 'friend_request',
-                message: `${this.currentUser.displayName} sent you a friend request`,
-                timestamp: new Date(),
-                data: { fromUserId: this.currentUser.uid }
+                message: `${req.fromName} sent you a friend request`,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                data: { fromUserId: this.currentUser.uid, fromUserName: req.fromName }
             });
 
         } catch (error) {
@@ -63,54 +84,79 @@ class SocialManager {
 
     async acceptFriendRequest(fromUserId, fromUserName) {
         try {
-            // Add to friends list
-            this.friends.push({
-                id: fromUserId,
-                name: fromUserName,
-                avatar: `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=50&h=50&fit=crop&crop=face&seed=${fromUserId}`,
-                status: 'online',
-                lastSeen: new Date()
-            });
-
-            this.showNotification(`You are now friends with ${fromUserName}!`, 'success');
-            this.updateFriendsDisplay();
-            
-            // Remove the notification
+            if (!this.currentUser) return this.showLoginPrompt();
+            // Find pending request doc
+            const snap = await window.firebaseDb.collection('friendRequests')
+                .where('to', '==', this.currentUser.uid)
+                .where('from', '==', fromUserId)
+                .where('status', '==', 'pending')
+                .limit(1)
+                .get();
+            if (!snap.empty) {
+                const docRef = snap.docs[0].ref;
+                await docRef.update({ status: 'accepted', respondedAt: firebase.firestore.FieldValue.serverTimestamp() });
+            }
+            this.showNotification(`You are now friends with ${fromUserName || 'user'}!`, 'success');
             this.removeNotificationByType('friend_request', fromUserId);
-            
         } catch (error) {
             console.error('Error accepting friend request:', error);
+            this.showNotification('Failed to accept friend request', 'error');
         }
     }
 
     loadFriends() {
-        // Mock friends data
-        this.friends = [
-            {
-                id: 'friend1',
-                name: 'AnimeNinja',
-                avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=50&h=50&fit=crop&crop=face',
-                status: 'online',
-                lastSeen: new Date(),
-                currentlyWatching: 'Demon Slayer Episode 12'
-            },
-            {
-                id: 'friend2',
-                name: 'OtakuQueen',
-                avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b740?w=50&h=50&fit=crop&crop=face',
-                status: 'watching',
-                lastSeen: new Date(Date.now() - 300000), // 5 minutes ago
-                currentlyWatching: 'Attack on Titan Episode 5'
-            },
-            {
-                id: 'friend3',
-                name: 'MangaReader99',
-                avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face',
-                status: 'offline',
-                lastSeen: new Date(Date.now() - 3600000), // 1 hour ago
-                currentlyWatching: null
+        if (!this.currentUser) return;
+        // Listen for accepted friendships where current user is either from or to
+        const q1 = window.firebaseDb.collection('friendRequests')
+            .where('from', '==', this.currentUser.uid)
+            .where('status', '==', 'accepted');
+        const q2 = window.firebaseDb.collection('friendRequests')
+            .where('to', '==', this.currentUser.uid)
+            .where('status', '==', 'accepted');
+
+        const handleSnapshot = async (snapshot) => {
+            const friendIds = new Set(this.friends.map(f => f.id));
+            const neededIds = new Set();
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                const fid = data.from === this.currentUser.uid ? data.to : data.from;
+                neededIds.add(fid);
+            });
+            // Fetch profiles for any new ids
+            const profiles = await Promise.all(Array.from(neededIds).map(id => this.fetchFriendProfile(id)));
+            // Merge unique
+            const map = new Map();
+            [...this.friends, ...profiles.filter(Boolean)].forEach(f => { if (f) map.set(f.id, f); });
+            this.friends = Array.from(map.values());
+            this.updateFriendsDisplay();
+        };
+
+        const unsub1 = q1.onSnapshot(handleSnapshot);
+        const unsub2 = q2.onSnapshot(handleSnapshot);
+        this.unsubscribers.push(unsub1, unsub2);
+    }
+
+    async fetchFriendProfile(uid) {
+        if (this.friendProfileCache.has(uid)) return this.friendProfileCache.get(uid);
+        try {
+            const doc = await window.firebaseDb.collection('users').doc(uid).get();
+            if (doc.exists) {
+                const d = doc.data();
+                const isInPages = window.location.pathname.includes('/pages/');
+                const baseToRoot = isInPages ? '../' : '';
+                const profile = {
+                    id: uid,
+                    name: d.displayName || (d.email ? d.email.split('@')[0] : 'User'),
+                    avatar: d.avatarUrl ? d.avatarUrl : `${baseToRoot}assets/img/avatar-40.svg`,
+                    status: 'offline',
+                    lastSeen: d.lastSeen || new Date(0),
+                    currentlyWatching: d.currentlyWatching ? `${d.currentlyWatching.animeId || ''} Episode ${d.currentlyWatching.episodeNumber || ''}` : null
+                };
+                this.friendProfileCache.set(uid, profile);
+                return profile;
             }
-        ];
+        } catch (e) { console.warn('Failed to fetch profile', uid, e); }
+        return null;
     }
 
     // Watch Party System
@@ -120,78 +166,78 @@ class SocialManager {
             return;
         }
 
-        const watchParty = {
-            id: `party_${Date.now()}`,
+        const doc = {
             host: this.currentUser.uid,
-            hostName: this.currentUser.displayName,
+            hostName: this.currentUser.displayName || (this.currentUser.email ? this.currentUser.email.split('@')[0] : 'Host'),
             anime: animeTitle,
             episode: episodeNumber,
-            scheduledTime: scheduledTime,
+            scheduledTime: scheduledTime instanceof Date ? scheduledTime : new Date(scheduledTime || Date.now()),
             participants: [this.currentUser.uid],
-            chatMessages: [],
             status: 'scheduled',
-            created: new Date()
+            created: firebase.firestore.FieldValue.serverTimestamp(),
+            isPlaying: false,
+            currentTime: 0
         };
-
-        this.watchParties.push(watchParty);
+        const ref = await window.firebaseDb.collection('watchParties').add(doc);
         this.showNotification('Watch party created! Invite your friends!', 'success');
-        
-        return watchParty.id;
+        return ref.id;
     }
 
     async joinWatchParty(partyId) {
-        const party = this.watchParties.find(p => p.id === partyId);
-        if (party && !party.participants.includes(this.currentUser.uid)) {
-            party.participants.push(this.currentUser.uid);
-            this.showNotification(`Joined watch party for ${party.anime}!`, 'success');
-            
+        if (!this.currentUser) return this.showLoginPrompt();
+        try {
+            const partyRef = window.firebaseDb.collection('watchParties').doc(partyId);
+            await partyRef.update({ participants: firebase.firestore.FieldValue.arrayUnion(this.currentUser.uid) });
+            const partySnap = await partyRef.get();
+            const party = partySnap.data();
+            this.showNotification(`Joined watch party for ${party?.anime || 'anime'}!`, 'success');
             // Notify host
-            this.addNotification(party.host, {
-                type: 'watch_party_join',
-                message: `${this.currentUser.displayName} joined your watch party for ${party.anime}`,
-                timestamp: new Date(),
-                data: { partyId: partyId }
-            });
+            if (party?.host) {
+                await this.addNotification(party.host, {
+                    type: 'watch_party_join',
+                    message: `${this.currentUser.displayName || 'A user'} joined your watch party for ${party.anime}`,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                    data: { partyId }
+                });
+            }
+        } catch (e) {
+            console.error('Failed to join watch party', e);
+            this.showNotification('Failed to join watch party', 'error');
         }
     }
 
     async inviteToWatchParty(partyId, friendId, friendName) {
-        this.addNotification(friendId, {
+        await this.addNotification(friendId, {
             type: 'watch_party_invite',
-            message: `${this.currentUser.displayName} invited you to watch party`,
-            timestamp: new Date(),
+            message: `${this.currentUser?.displayName || 'A user'} invited you to a watch party`,
+            timestamp: firebase.firestore.FieldValue.serverTimestamp(),
             data: { partyId: partyId }
         });
-
-        this.showNotification(`Invited ${friendName} to watch party!`, 'success');
+        this.showNotification(`Invited ${friendName || 'friend'} to watch party!`, 'success');
     }
 
     loadWatchParties() {
-        // Mock watch parties
-        this.watchParties = [
-            {
-                id: 'party_1',
-                host: 'friend1',
-                hostName: 'AnimeNinja',
-                anime: 'Demon Slayer',
-                episode: 12,
-                scheduledTime: new Date(Date.now() + 3600000), // 1 hour from now
-                participants: ['friend1', 'user123'],
-                status: 'scheduled'
-            }
-        ];
+        if (!this.currentUser) return;
+        const q = window.firebaseDb.collection('watchParties')
+            .where('participants', 'array-contains', this.currentUser.uid);
+        const unsub = q.onSnapshot((snapshot) => {
+            const parties = [];
+            snapshot.forEach(doc => parties.push({ id: doc.id, ...doc.data() }));
+            this.watchParties = parties;
+            this.checkForWatchParties();
+        });
+        this.unsubscribers.push(unsub);
     }
 
     checkForWatchParties() {
-        // Check for upcoming watch parties
+        // Check for upcoming watch parties (within next 5 minutes)
+        const now = Date.now();
         const upcomingParties = this.watchParties.filter(party => {
-            const timeDiff = party.scheduledTime - new Date();
-            return timeDiff > 0 && timeDiff < 300000 && party.participants.includes(this.currentUser?.uid); // 5 minutes
+            const sched = party.scheduledTime?.toMillis ? party.scheduledTime.toMillis() : (party.scheduledTime?.seconds ? party.scheduledTime.seconds * 1000 : new Date(party.scheduledTime || now).getTime());
+            const diff = sched - now;
+            return diff > 0 && diff < 300000 && party.participants?.includes(this.currentUser?.uid);
         });
-
-        upcomingParties.forEach(party => {
-            this.showWatchPartyNotification(party);
-        });
+        upcomingParties.forEach(party => this.showWatchPartyNotification(party));
     }
 
     showWatchPartyNotification(party) {
@@ -220,102 +266,93 @@ class SocialManager {
     }
 
     // Chat System for Watch Parties
-    sendChatMessage(partyId, message) {
-        const party = this.watchParties.find(p => p.id === partyId);
-        if (party) {
-            const chatMessage = {
-                id: `msg_${Date.now()}`,
+    async sendChatMessage(partyId, message) {
+        if (!this.currentUser) return this.showLoginPrompt();
+        try {
+            const msg = {
                 userId: this.currentUser.uid,
-                userName: this.currentUser.displayName,
+                userName: this.currentUser.displayName || (this.currentUser.email ? this.currentUser.email.split('@')[0] : 'User'),
                 message: message,
-                timestamp: new Date(),
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
                 type: 'chat'
             };
-            
-            party.chatMessages.push(chatMessage);
-            this.broadcastToParty(partyId, 'new_message', chatMessage);
+            await window.firebaseDb.collection('watchParties').doc(partyId).collection('messages').add(msg);
+        } catch (e) {
+            console.error('Failed to send chat message', e);
+            this.showNotification('Failed to send message', 'error');
         }
     }
 
-    sendWatchPartyAction(partyId, action, data = {}) {
-        const party = this.watchParties.find(p => p.id === partyId);
-        if (party) {
-            const actionMessage = {
-                id: `action_${Date.now()}`,
+    async sendWatchPartyAction(partyId, action, data = {}) {
+        if (!this.currentUser) return this.showLoginPrompt();
+        try {
+            const msg = {
                 userId: this.currentUser.uid,
-                userName: this.currentUser.displayName,
+                userName: this.currentUser.displayName || (this.currentUser.email ? this.currentUser.email.split('@')[0] : 'User'),
                 action: action,
                 data: data,
-                timestamp: new Date(),
+                timestamp: firebase.firestore.FieldValue.serverTimestamp(),
                 type: 'action'
             };
-            
-            party.chatMessages.push(actionMessage);
-            this.broadcastToParty(partyId, 'party_action', actionMessage);
+            await window.firebaseDb.collection('watchParties').doc(partyId).collection('messages').add(msg);
+        } catch (e) {
+            console.error('Failed to send party action', e);
         }
-    }
-
-    broadcastToParty(partyId, eventType, data) {
-        // In real app, this would use WebSockets or Firebase real-time
-        console.log(`Broadcasting to party ${partyId}:`, eventType, data);
     }
 
     // Notification System
     loadNotifications() {
-        // Mock notifications
-        this.notifications = [
-            {
-                id: 'notif_1',
-                type: 'friend_request',
-                message: 'TokyoOtaku sent you a friend request',
-                timestamp: new Date(Date.now() - 300000),
-                read: false,
-                data: { fromUserId: 'tokyo_otaku', fromUserName: 'TokyoOtaku' }
-            },
-            {
-                id: 'notif_2',
-                type: 'watch_party_invite',
-                message: 'AnimeReviewer invited you to a watch party',
-                timestamp: new Date(Date.now() - 600000),
-                read: false,
-                data: { partyId: 'party_123' }
-            },
-            {
-                id: 'notif_3',
-                type: 'episode_release',
-                message: 'New episode of Demon Slayer is now available!',
-                timestamp: new Date(Date.now() - 1800000),
-                read: true,
-                data: { animeTitle: 'Demon Slayer', episode: 13 }
-            }
-        ];
+        if (!this.currentUser) return;
+        const q = window.firebaseDb.collection('notifications')
+            .where('userId', '==', this.currentUser.uid)
+            .orderBy('timestamp', 'desc');
+        const unsub = q.onSnapshot((snapshot) => {
+            const notifs = [];
+            snapshot.forEach(doc => notifs.push({ id: doc.id, ...doc.data() }));
+            this.notifications = notifs;
+            this.updateNotificationDisplay();
+        });
+        this.unsubscribers.push(unsub);
     }
 
-    addNotification(userId, notification) {
-        // In real app, this would save to Firebase for the specific user
-        if (userId === this.currentUser?.uid) {
-            this.notifications.unshift({
-                id: `notif_${Date.now()}`,
-                ...notification,
-                read: false
+    async addNotification(userId, notification) {
+        try {
+            await window.firebaseDb.collection('notifications').add({
+                userId,
+                read: false,
+                ...notification
             });
-            this.updateNotificationDisplay();
+        } catch (e) {
+            console.error('Failed to add notification', e);
         }
     }
 
-    markNotificationAsRead(notificationId) {
-        const notification = this.notifications.find(n => n.id === notificationId);
-        if (notification) {
-            notification.read = true;
-            this.updateNotificationDisplay();
+    async markNotificationAsRead(notificationId) {
+        try {
+            await window.firebaseDb.collection('notifications').doc(notificationId).update({ read: true });
+        } catch (e) {
+            console.error('Failed to mark notification as read', e);
         }
     }
 
-    removeNotificationByType(type, relatedUserId) {
-        this.notifications = this.notifications.filter(n => 
-            !(n.type === type && n.data.fromUserId === relatedUserId)
-        );
-        this.updateNotificationDisplay();
+    async removeNotificationByType(type, relatedUserId) {
+        // Remove notifications of a given type related to a user
+        try {
+            const snaps = await window.firebaseDb.collection('notifications')
+                .where('userId', '==', this.currentUser.uid)
+                .where('type', '==', type)
+                .get();
+            const batch = window.firebaseDb.batch();
+            snaps.forEach(doc => {
+                const data = doc.data();
+                if (data?.data?.fromUserId === relatedUserId) {
+                    batch.delete(doc.ref);
+                }
+            });
+            await batch.commit();
+        } catch (e) {
+            console.error('Failed to remove notifications by type', e);
+        }
     }
 
     getUnreadNotificationCount() {

@@ -369,6 +369,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
     <script src="../js/firebase-config.js"></script>
     <script src="../js/auth.js"></script>
+    <script src="../js/social.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/animations.js"></script>
 
@@ -594,10 +595,10 @@
             populateRelatedAnime() {
                 const relatedGrid = document.getElementById('related-grid');
                 const related = [
-                    { title: 'Jujutsu Kaisen', image: 'https://via.placeholder.com/200x280/32cd32/ffffff?text=JJK', rating: 9.1 },
-                    { title: 'Attack on Titan', image: 'https://via.placeholder.com/200x280/4169e1/ffffff?text=AOT', rating: 9.5 },
-                    { title: 'My Hero Academia', image: 'https://via.placeholder.com/200x280/4caf50/ffffff?text=MHA', rating: 8.7 },
-                    { title: 'Chainsaw Man', image: 'https://via.placeholder.com/200x280/ff1744/ffffff?text=CSM', rating: 8.9 }
+                    { title: 'Jujutsu Kaisen', image: '../assets/img/poster.svg', rating: 9.1 },
+                    { title: 'Attack on Titan', image: '../assets/img/poster.svg', rating: 9.5 },
+                    { title: 'My Hero Academia', image: '../assets/img/poster.svg', rating: 8.7 },
+                    { title: 'Chainsaw Man', image: '../assets/img/poster.svg', rating: 8.9 }
                 ];
 
                 relatedGrid.innerHTML = related.map(anime => `

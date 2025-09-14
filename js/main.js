@@ -291,8 +291,21 @@ class WatashiNoAnime {
         if (query.length < 2) return;
 
         try {
-            // This would typically call an API or search Firestore
-            // For now, we'll simulate search results
+            // Try Firestore-backed search if available
+            if (window.firebaseDb) {
+                // Very simple prefix search on a small 'animes' collection (requires an index for production)
+                const snap = await window.firebaseDb.collection('animes')
+                    .where('keywords', 'array-contains', query.toLowerCase())
+                    .limit(10)
+                    .get()
+                    .catch(() => null);
+                if (snap && !snap.empty) {
+                    const results = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    this.displaySearchResults(results.map(r => ({ id: r.id, title: r.title || r.name, image: r.image || 'placeholder.jpg', rating: r.rating || 0 })));
+                    return;
+                }
+            }
+            // Fallback to mock
             const results = this.mockSearchResults(query);
             this.displaySearchResults(results);
         } catch (error) {
@@ -373,8 +386,21 @@ class WatashiNoAnime {
             return;
         }
 
-        // This would typically update the like status in Firestore
-        console.log('Toggling like for anime:', animeId);
+        try {
+            const uid = window.authManager.getCurrentUser().uid;
+            const likeRef = window.firebaseDb.collection('users').doc(uid).collection('likes').doc(String(animeId));
+            const doc = await likeRef.get();
+            if (doc.exists) {
+                await likeRef.delete();
+                this.showNotification('Removed like', 'info');
+            } else {
+                await likeRef.set({ animeId: String(animeId), likedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                this.showNotification('Liked!', 'success');
+            }
+        } catch (e) {
+            console.error('Failed to toggle like', e);
+            this.showNotification('Failed to update like', 'error');
+        }
     }
 
     showNotification(message, type = 'info') {

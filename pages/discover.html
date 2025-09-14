@@ -134,7 +134,7 @@
                     <div class="communities-grid">
                         <div class="community-card">
                             <div class="community-header">
-                                <img src="https://via.placeholder.com/60x60/ff6b35/ffffff?text=DS" alt="Demon Slayer">
+                                <img src="../assets/img/thumb.svg" alt="Demon Slayer">
                                 <div class="community-info">
                                     <h3>Demon Slayer Corps</h3>
                                     <p>15.2k members</p>
@@ -150,7 +150,7 @@
 
                         <div class="community-card">
                             <div class="community-header">
-                                <img src="https://via.placeholder.com/60x60/4169e1/ffffff?text=AOT" alt="Attack on Titan">
+                                <img src="../assets/img/thumb.svg" alt="Attack on Titan">
                                 <div class="community-info">
                                     <h3>Survey Corps</h3>
                                     <p>22.5k members</p>
@@ -166,7 +166,7 @@
 
                         <div class="community-card">
                             <div class="community-header">
-                                <img src="https://via.placeholder.com/60x60/ff4500/ffffff?text=OP" alt="One Piece">
+                                <img src="../assets/img/thumb.svg" alt="One Piece">
                                 <div class="community-info">
                                     <h3>Straw Hat Pirates</h3>
                                     <p>35.8k members</p>
@@ -182,7 +182,7 @@
 
                         <div class="community-card">
                             <div class="community-header">
-                                <img src="https://via.placeholder.com/60x60/32cd32/ffffff?text=JJK" alt="Jujutsu Kaisen">
+                                <img src="../assets/img/thumb.svg" alt="Jujutsu Kaisen">
                                 <div class="community-info">
                                     <h3>Tokyo Jujutsu High</h3>
                                     <p>8.9k members</p>
@@ -255,7 +255,7 @@
                             <h3>Rising Stars</h3>
                             <div class="rising-users">
                                 <div class="rising-user">
-                                    <img src="https://via.placeholder.com/50x50/4ecdc4/ffffff?text=R1" alt="Rising User">
+                                    <img src="../assets/img/avatar-40.svg" alt="Rising User">
                                     <div class="user-info">
                                         <h4>AnimeReviewer2024</h4>
                                         <p>+2.5k followers this week</p>
@@ -263,7 +263,7 @@
                                     <button class="follow-btn">Follow</button>
                                 </div>
                                 <div class="rising-user">
-                                    <img src="https://via.placeholder.com/50x50/ff6b6b/ffffff?text=R2" alt="Rising User">
+                                    <img src="../assets/img/avatar-40.svg" alt="Rising User">
                                     <div class="user-info">
                                         <h4>MangaExpert</h4>
                                         <p>+1.8k followers this week</p>
@@ -271,7 +271,7 @@
                                     <button class="follow-btn">Follow</button>
                                 </div>
                                 <div class="rising-user">
-                                    <img src="https://via.placeholder.com/50x50/ffe66d/ffffff?text=R3" alt="Rising User">
+                                    <img src="../assets/img/avatar-40.svg" alt="Rising User">
                                     <div class="user-info">
                                         <h4>OtakuTheories</h4>
                                         <p>+1.3k followers this week</p>
@@ -374,6 +374,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
     <script src="../js/firebase-config.js"></script>
     <script src="../js/auth.js"></script>
+    <script src="../js/social.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/animations.js"></script>
 
@@ -418,28 +419,28 @@
                         title: 'Jujutsu Kaisen',
                         reason: 'Because you loved Demon Slayer',
                         rating: 9.1,
-                        image: 'https://via.placeholder.com/200x280/32cd32/ffffff?text=JJK',
+                        image: '../assets/img/poster.svg',
                         genres: ['Action', 'Supernatural']
                     },
                     {
                         title: 'Chainsaw Man',
                         reason: 'Popular among Action fans',
                         rating: 8.9,
-                        image: 'https://via.placeholder.com/200x280/ff1744/ffffff?text=CSM',
+                        image: '../assets/img/poster.svg',
                         genres: ['Action', 'Horror']
                     },
                     {
                         title: 'My Hero Academia',
                         reason: 'Similar to your interests',
                         rating: 8.7,
-                        image: 'https://via.placeholder.com/200x280/4caf50/ffffff?text=MHA',
+                        image: '../assets/img/poster.svg',
                         genres: ['Action', 'School']
                     },
                     {
                         title: 'Mob Psycho 100',
                         reason: 'Highly rated in your genre',
                         rating: 9.4,
-                        image: 'https://via.placeholder.com/200x280/9c27b0/ffffff?text=MP100',
+                        image: '../assets/img/poster.svg',
                         genres: ['Comedy', 'Supernatural']
                     }
                 ];
@@ -474,21 +475,21 @@
                 const mockUsers = [
                     {
                         name: 'AnimeNinja',
-                        avatar: 'https://via.placeholder.com/60x60/ff6b35/ffffff?text=AN',
+                        avatar: '../assets/img/avatar-40.svg',
                         commonInterests: ['Action', 'Adventure'],
                         matchPercentage: 92,
                         mutualFriends: 3
                     },
                     {
                         name: 'OtakuQueen',
-                        avatar: 'https://via.placeholder.com/60x60/e91e63/ffffff?text=OQ',
+                        avatar: '../assets/img/avatar-40.svg',
                         commonInterests: ['Romance', 'Comedy'],
                         matchPercentage: 87,
                         mutualFriends: 5
                     },
                     {
                         name: 'MangaReader99',
-                        avatar: 'https://via.placeholder.com/60x60/2196f3/ffffff?text=MR',
+                        avatar: '../assets/img/avatar-40.svg',
                         commonInterests: ['Fantasy', 'Adventure'],
                         matchPercentage: 84,
                         mutualFriends: 2
@@ -526,21 +527,21 @@
                 const mockSuggestions = [
                     {
                         name: 'AnimeFan2024',
-                        avatar: 'https://via.placeholder.com/50x50/4ecdc4/ffffff?text=AF',
+                        avatar: '../assets/img/avatar-40.svg',
                         interests: ['Shonen', 'Action'],
                         status: 'online',
                         mutualFriends: 8
                     },
                     {
                         name: 'TokyoOtaku',
-                        avatar: 'https://via.placeholder.com/50x50/ff6b6b/ffffff?text=TO',
+                        avatar: '../assets/img/avatar-40.svg',
                         interests: ['Slice of Life', 'Romance'],
                         status: 'offline',
                         mutualFriends: 12
                     },
                     {
                         name: 'AnimeReviewer',
-                        avatar: 'https://via.placeholder.com/50x50/ffe66d/ffffff?text=AR',
+                        avatar: '../assets/img/avatar-40.svg',
                         interests: ['All Genres'],
                         status: 'online',
                         mutualFriends: 5
@@ -577,12 +578,12 @@
                 const mockRequests = [
                     {
                         name: 'NarutoFan123',
-                        avatar: 'https://via.placeholder.com/40x40/ff9800/ffffff?text=NF',
+                        avatar: '../assets/img/avatar-40.svg',
                         time: '2 hours ago'
                     },
                     {
                         name: 'AnimeArtist',
-                        avatar: 'https://via.placeholder.com/40x40/9c27b0/ffffff?text=AA',
+                        avatar: '../assets/img/avatar-40.svg',
                         time: '1 day ago'
                     }
                 ];

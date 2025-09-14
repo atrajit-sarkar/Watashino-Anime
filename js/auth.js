@@ -252,12 +252,19 @@ class AuthManager {
 
         const userMenu = document.createElement('div');
         userMenu.className = 'user-menu';
+        // Compute a base path so links and images work from both root and nested pages
+        const isInPages = window.location.pathname.includes('/pages/');
+        const baseToRoot = isInPages ? '../' : '';
+        const avatarSrc = this.userProfile?.avatarUrl
+            ? this.userProfile.avatarUrl
+            : `${baseToRoot}assets/img/avatar.svg`;
+
         userMenu.innerHTML = `
             <div class="user-avatar">
-                <img src="images/avatars/${this.userProfile?.avatar || 'default.png'}" alt="Avatar">
+                <img src="${avatarSrc}" alt="Avatar">
             </div>
             <div class="user-dropdown">
-                <a href="pages/profile.html" class="dropdown-item">
+                <a href="${baseToRoot}pages/profile.html" class="dropdown-item">
                     <i class="fas fa-user"></i> Profile
                 </a>
                 <a href="#" class="dropdown-item logout-btn">
