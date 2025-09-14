@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover - Watashino Anime</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>私の<span class="highlight">Anime</span></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="animes.html" class="nav-link">Animes</a></li>
+                <li><a href="discover.html" class="nav-link active">Discover</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                </button>
+                <button class="login-btn" id="login-btn">Login</button>
+                <button class="signup-btn" id="signup-btn">Sign Up</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="discover-header">
+        <div class="container">
+            <h1 class="gradient-text">Discover Your Tribe</h1>
+            <p class="header-subtitle">Connect with fellow anime enthusiasts who share your passion</p>
+        </div>
+    </section>
+
+    <!-- Discover Content -->
+    <section class="discover-content">
+        <div class="container">
+            <div class="discover-tabs">
+                <button class="tab-btn active" data-tab="recommendations">For You</button>
+                <button class="tab-btn" data-tab="friends">Find Friends</button>
+                <button class="tab-btn" data-tab="communities">Communities</button>
+                <button class="tab-btn" data-tab="trending">Trending</button>
+            </div>
+
+            <!-- Recommendations Tab -->
+            <div class="tab-content active" id="recommendations-tab">
+                <div class="recommendations-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">🎯</span>
+                        Recommended for You
+                    </h2>
+                    <p class="section-description">Based on your watch history and preferences</p>
+                    
+                    <div class="recommendation-grid" id="recommendation-grid">
+                        <!-- Recommendations will be populated here -->
+                    </div>
+
+                    <div class="interest-matching">
+                        <h3>People with Similar Interests</h3>
+                        <div class="matching-users" id="matching-users">
+                            <!-- Matching users will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Find Friends Tab -->
+            <div class="tab-content" id="friends-tab">
+                <div class="friends-section">
+                    <div class="search-friends">
+                        <h2 class="section-title">
+                            <span class="title-icon">👥</span>
+                            Find Anime Friends
+                        </h2>
+                        <div class="friend-search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="friend-search" placeholder="Search users by name or interests...">
+                        </div>
+                        <div class="search-filters">
+                            <select id="interest-filter">
+                                <option value="">All Interests</option>
+                                <option value="action">Action Lovers</option>
+                                <option value="romance">Romance Fans</option>
+                                <option value="comedy">Comedy Enthusiasts</option>
+                                <option value="fantasy">Fantasy Adventurers</option>
+                            </select>
+                            <select id="activity-filter">
+                                <option value="">All Users</option>
+                                <option value="online">Online Now</option>
+                                <option value="recent">Recently Active</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="suggested-friends">
+                        <h3>Suggested Friends</h3>
+                        <div class="friend-suggestions" id="friend-suggestions">
+                            <!-- Friend suggestions will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="friend-requests">
+                        <h3>Friend Requests</h3>
+                        <div class="request-list" id="request-list">
+                            <!-- Friend requests will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Communities Tab -->
+            <div class="tab-content" id="communities-tab">
+                <div class="communities-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">🏛️</span>
+                        Anime Communities
+                    </h2>
+                    <p class="section-description">Join discussions and connect with fans of your favorite series</p>
+                    
+                    <div class="communities-grid">
+                        <div class="community-card">
+                            <div class="community-header">
+                                <img src="https://via.placeholder.com/60x60/ff6b35/ffffff?text=DS" alt="Demon Slayer">
+                                <div class="community-info">
+                                    <h3>Demon Slayer Corps</h3>
+                                    <p>15.2k members</p>
+                                </div>
+                            </div>
+                            <p class="community-description">Discuss the latest episodes, theories, and everything about Demon Slayer!</p>
+                            <div class="community-stats">
+                                <span><i class="fas fa-users"></i> 1.2k online</span>
+                                <span><i class="fas fa-comments"></i> 450 posts today</span>
+                            </div>
+                            <button class="join-btn">Join Community</button>
+                        </div>
+
+                        <div class="community-card">
+                            <div class="community-header">
+                                <img src="https://via.placeholder.com/60x60/4169e1/ffffff?text=AOT" alt="Attack on Titan">
+                                <div class="community-info">
+                                    <h3>Survey Corps</h3>
+                                    <p>22.5k members</p>
+                                </div>
+                            </div>
+                            <p class="community-description">Dedicate your hearts! Discuss theories, episodes, and manga spoilers.</p>
+                            <div class="community-stats">
+                                <span><i class="fas fa-users"></i> 2.1k online</span>
+                                <span><i class="fas fa-comments"></i> 680 posts today</span>
+                            </div>
+                            <button class="join-btn">Join Community</button>
+                        </div>
+
+                        <div class="community-card">
+                            <div class="community-header">
+                                <img src="https://via.placeholder.com/60x60/ff4500/ffffff?text=OP" alt="One Piece">
+                                <div class="community-info">
+                                    <h3>Straw Hat Pirates</h3>
+                                    <p>35.8k members</p>
+                                </div>
+                            </div>
+                            <p class="community-description">Set sail for adventure! The largest One Piece community on the platform.</p>
+                            <div class="community-stats">
+                                <span><i class="fas fa-users"></i> 3.5k online</span>
+                                <span><i class="fas fa-comments"></i> 920 posts today</span>
+                            </div>
+                            <button class="join-btn">Join Community</button>
+                        </div>
+
+                        <div class="community-card">
+                            <div class="community-header">
+                                <img src="https://via.placeholder.com/60x60/32cd32/ffffff?text=JJK" alt="Jujutsu Kaisen">
+                                <div class="community-info">
+                                    <h3>Tokyo Jujutsu High</h3>
+                                    <p>8.9k members</p>
+                                </div>
+                            </div>
+                            <p class="community-description">Discuss cursed techniques, domain expansions, and the latest JJK content.</p>
+                            <div class="community-stats">
+                                <span><i class="fas fa-users"></i> 780 online</span>
+                                <span><i class="fas fa-comments"></i> 320 posts today</span>
+                            </div>
+                            <button class="join-btn">Join Community</button>
+                        </div>
+                    </div>
+
+                    <div class="create-community">
+                        <button class="create-community-btn">
+                            <i class="fas fa-plus"></i>
+                            Create Your Own Community
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Tab -->
+            <div class="tab-content" id="trending-tab">
+                <div class="trending-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">🔥</span>
+                        What's Trending
+                    </h2>
+                    
+                    <div class="trending-categories">
+                        <div class="trending-category">
+                            <h3>Trending Discussions</h3>
+                            <div class="trending-list">
+                                <div class="trending-item">
+                                    <div class="trending-rank">#1</div>
+                                    <div class="trending-content">
+                                        <h4>New Demon Slayer Movie Announcement</h4>
+                                        <p>15.2k discussions • 2 hours ago</p>
+                                    </div>
+                                    <div class="trending-engagement">
+                                        <span>🔥 Hot</span>
+                                    </div>
+                                </div>
+                                <div class="trending-item">
+                                    <div class="trending-rank">#2</div>
+                                    <div class="trending-content">
+                                        <h4>Attack on Titan Final Season Discussion</h4>
+                                        <p>12.8k discussions • 4 hours ago</p>
+                                    </div>
+                                    <div class="trending-engagement">
+                                        <span>💬 Popular</span>
+                                    </div>
+                                </div>
+                                <div class="trending-item">
+                                    <div class="trending-rank">#3</div>
+                                    <div class="trending-content">
+                                        <h4>Best Anime of 2024 Poll Results</h4>
+                                        <p>9.5k discussions • 6 hours ago</p>
+                                    </div>
+                                    <div class="trending-engagement">
+                                        <span>📊 Poll</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="trending-category">
+                            <h3>Rising Stars</h3>
+                            <div class="rising-users">
+                                <div class="rising-user">
+                                    <img src="https://via.placeholder.com/50x50/4ecdc4/ffffff?text=R1" alt="Rising User">
+                                    <div class="user-info">
+                                        <h4>AnimeReviewer2024</h4>
+                                        <p>+2.5k followers this week</p>
+                                    </div>
+                                    <button class="follow-btn">Follow</button>
+                                </div>
+                                <div class="rising-user">
+                                    <img src="https://via.placeholder.com/50x50/ff6b6b/ffffff?text=R2" alt="Rising User">
+                                    <div class="user-info">
+                                        <h4>MangaExpert</h4>
+                                        <p>+1.8k followers this week</p>
+                                    </div>
+                                    <button class="follow-btn">Follow</button>
+                                </div>
+                                <div class="rising-user">
+                                    <img src="https://via.placeholder.com/50x50/ffe66d/ffffff?text=R3" alt="Rising User">
+                                    <div class="user-info">
+                                        <h4>OtakuTheories</h4>
+                                        <p>+1.3k followers this week</p>
+                                    </div>
+                                    <button class="follow-btn">Follow</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>私の<span class="highlight">Anime</span></h3>
+                    <p>Your ultimate destination for anime streaming and community.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="animes.html">Browse Animes</a></li>
+                        <li><a href="discover.html">Discover</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="#" onclick="openSignupModal()">Join Us</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Watashino Anime. Made with ❤️ for anime lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back!</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <p class="modal-footer">
+                Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join the Community!</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+            </form>
+            <p class="modal-footer">
+                Already have an account? <a href="#" onclick="switchToLogin()">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/animations.js"></script>
+
+    <script>
+        // Discover page functionality
+        class DiscoverManager {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.setupTabs();
+                this.populateRecommendations();
+                this.populateFriendSuggestions();
+                this.populateMatchingUsers();
+                this.setupEventListeners();
+            }
+
+            setupTabs() {
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const tabId = btn.dataset.tab;
+                        this.switchTab(tabId);
+                    });
+                });
+            }
+
+            switchTab(tabId) {
+                // Remove active class from all tabs and content
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                // Add active class to selected tab and content
+                document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            }
+
+            populateRecommendations() {
+                const recommendationGrid = document.getElementById('recommendation-grid');
+                const mockRecommendations = [
+                    {
+                        title: 'Jujutsu Kaisen',
+                        reason: 'Because you loved Demon Slayer',
+                        rating: 9.1,
+                        image: 'https://via.placeholder.com/200x280/32cd32/ffffff?text=JJK',
+                        genres: ['Action', 'Supernatural']
+                    },
+                    {
+                        title: 'Chainsaw Man',
+                        reason: 'Popular among Action fans',
+                        rating: 8.9,
+                        image: 'https://via.placeholder.com/200x280/ff1744/ffffff?text=CSM',
+                        genres: ['Action', 'Horror']
+                    },
+                    {
+                        title: 'My Hero Academia',
+                        reason: 'Similar to your interests',
+                        rating: 8.7,
+                        image: 'https://via.placeholder.com/200x280/4caf50/ffffff?text=MHA',
+                        genres: ['Action', 'School']
+                    },
+                    {
+                        title: 'Mob Psycho 100',
+                        reason: 'Highly rated in your genre',
+                        rating: 9.4,
+                        image: 'https://via.placeholder.com/200x280/9c27b0/ffffff?text=MP100',
+                        genres: ['Comedy', 'Supernatural']
+                    }
+                ];
+
+                recommendationGrid.innerHTML = mockRecommendations.map(anime => `
+                    <div class="recommendation-card anime-card-hover">
+                        <div class="card-image">
+                            <img src="${anime.image}" alt="${anime.title}">
+                            <div class="card-overlay">
+                                <button class="play-btn" onclick="watchAnime('${anime.title}')">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="favorite-btn">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>${anime.title}</h3>
+                            <p class="recommendation-reason">${anime.reason}</p>
+                            <div class="card-stats">
+                                <span class="rating">⭐ ${anime.rating}</span>
+                                <span class="genres">${anime.genres.join(', ')}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            populateMatchingUsers() {
+                const matchingUsers = document.getElementById('matching-users');
+                const mockUsers = [
+                    {
+                        name: 'AnimeNinja',
+                        avatar: 'https://via.placeholder.com/60x60/ff6b35/ffffff?text=AN',
+                        commonInterests: ['Action', 'Adventure'],
+                        matchPercentage: 92,
+                        mutualFriends: 3
+                    },
+                    {
+                        name: 'OtakuQueen',
+                        avatar: 'https://via.placeholder.com/60x60/e91e63/ffffff?text=OQ',
+                        commonInterests: ['Romance', 'Comedy'],
+                        matchPercentage: 87,
+                        mutualFriends: 5
+                    },
+                    {
+                        name: 'MangaReader99',
+                        avatar: 'https://via.placeholder.com/60x60/2196f3/ffffff?text=MR',
+                        commonInterests: ['Fantasy', 'Adventure'],
+                        matchPercentage: 84,
+                        mutualFriends: 2
+                    }
+                ];
+
+                matchingUsers.innerHTML = mockUsers.map(user => `
+                    <div class="user-match-card">
+                        <div class="user-header">
+                            <img src="${user.avatar}" alt="${user.name}">
+                            <div class="user-info">
+                                <h4>${user.name}</h4>
+                                <p>${user.matchPercentage}% match</p>
+                            </div>
+                        </div>
+                        <div class="match-details">
+                            <p class="common-interests">Common: ${user.commonInterests.join(', ')}</p>
+                            <p class="mutual-friends">${user.mutualFriends} mutual friends</p>
+                        </div>
+                        <div class="user-actions">
+                            <button class="connect-btn" onclick="sendFriendRequest('${user.name}')">
+                                <i class="fas fa-user-plus"></i>
+                                Connect
+                            </button>
+                            <button class="message-btn" onclick="sendMessage('${user.name}')">
+                                <i class="fas fa-comment"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            populateFriendSuggestions() {
+                const friendSuggestions = document.getElementById('friend-suggestions');
+                const mockSuggestions = [
+                    {
+                        name: 'AnimeFan2024',
+                        avatar: 'https://via.placeholder.com/50x50/4ecdc4/ffffff?text=AF',
+                        interests: ['Shonen', 'Action'],
+                        status: 'online',
+                        mutualFriends: 8
+                    },
+                    {
+                        name: 'TokyoOtaku',
+                        avatar: 'https://via.placeholder.com/50x50/ff6b6b/ffffff?text=TO',
+                        interests: ['Slice of Life', 'Romance'],
+                        status: 'offline',
+                        mutualFriends: 12
+                    },
+                    {
+                        name: 'AnimeReviewer',
+                        avatar: 'https://via.placeholder.com/50x50/ffe66d/ffffff?text=AR',
+                        interests: ['All Genres'],
+                        status: 'online',
+                        mutualFriends: 5
+                    }
+                ];
+
+                friendSuggestions.innerHTML = mockSuggestions.map(user => `
+                    <div class="friend-suggestion-card">
+                        <div class="suggestion-header">
+                            <div class="user-avatar">
+                                <img src="${user.avatar}" alt="${user.name}">
+                                <span class="status-dot ${user.status}"></span>
+                            </div>
+                            <div class="user-details">
+                                <h4>${user.name}</h4>
+                                <p class="user-interests">${user.interests.join(', ')}</p>
+                                <p class="mutual-info">${user.mutualFriends} mutual friends</p>
+                            </div>
+                        </div>
+                        <div class="suggestion-actions">
+                            <button class="add-friend-btn" onclick="sendFriendRequest('${user.name}')">
+                                <i class="fas fa-user-plus"></i>
+                                Add Friend
+                            </button>
+                            <button class="view-profile-btn" onclick="viewProfile('${user.name}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Populate friend requests
+                const requestList = document.getElementById('request-list');
+                const mockRequests = [
+                    {
+                        name: 'NarutoFan123',
+                        avatar: 'https://via.placeholder.com/40x40/ff9800/ffffff?text=NF',
+                        time: '2 hours ago'
+                    },
+                    {
+                        name: 'AnimeArtist',
+                        avatar: 'https://via.placeholder.com/40x40/9c27b0/ffffff?text=AA',
+                        time: '1 day ago'
+                    }
+                ];
+
+                requestList.innerHTML = mockRequests.map(request => `
+                    <div class="friend-request">
+                        <img src="${request.avatar}" alt="${request.name}">
+                        <div class="request-info">
+                            <h4>${request.name}</h4>
+                            <p>${request.time}</p>
+                        </div>
+                        <div class="request-actions">
+                            <button class="accept-btn" onclick="acceptFriendRequest('${request.name}')">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="decline-btn" onclick="declineFriendRequest('${request.name}')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            setupEventListeners() {
+                // Search functionality
+                const friendSearch = document.getElementById('friend-search');
+                if (friendSearch) {
+                    friendSearch.addEventListener('input', (e) => {
+                        this.searchFriends(e.target.value);
+                    });
+                }
+
+                // Filter functionality
+                document.getElementById('interest-filter')?.addEventListener('change', () => {
+                    this.filterByInterest();
+                });
+
+                document.getElementById('activity-filter')?.addEventListener('change', () => {
+                    this.filterByActivity();
+                });
+
+                // Community join buttons
+                document.querySelectorAll('.join-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.joinCommunity(e.target.closest('.community-card'));
+                    });
+                });
+
+                // Follow buttons
+                document.querySelectorAll('.follow-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.followUser(e.target);
+                    });
+                });
+            }
+
+            searchFriends(query) {
+                // Implement friend search functionality
+                console.log('Searching for:', query);
+            }
+
+            filterByInterest() {
+                // Implement interest filtering
+                console.log('Filtering by interest');
+            }
+
+            filterByActivity() {
+                // Implement activity filtering
+                console.log('Filtering by activity');
+            }
+
+            joinCommunity(communityCard) {
+                if (!window.authManager?.isLoggedIn()) {
+                    openLoginModal();
+                    return;
+                }
+
+                const joinBtn = communityCard.querySelector('.join-btn');
+                if (joinBtn.textContent === 'Join Community') {
+                    joinBtn.textContent = 'Joined';
+                    joinBtn.style.background = '#4caf50';
+                    joinBtn.disabled = true;
+                    
+                    // Show notification
+                    if (window.authManager) {
+                        window.authManager.showNotification('Successfully joined community!', 'success');
+                    }
+                }
+            }
+
+            followUser(button) {
+                if (!window.authManager?.isLoggedIn()) {
+                    openLoginModal();
+                    return;
+                }
+
+                if (button.textContent === 'Follow') {
+                    button.textContent = 'Following';
+                    button.style.background = '#4caf50';
+                } else {
+                    button.textContent = 'Follow';
+                    button.style.background = '';
+                }
+            }
+        }
+
+        // Global functions
+        function sendFriendRequest(userName) {
+            if (!window.authManager?.isLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+
+            if (window.authManager) {
+                window.authManager.showNotification(`Friend request sent to ${userName}!`, 'success');
+            }
+        }
+
+        function sendMessage(userName) {
+            if (!window.authManager?.isLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+
+            // Open message modal or redirect to chat
+            console.log('Opening chat with', userName);
+        }
+
+        function viewProfile(userName) {
+            // Redirect to user profile
+            console.log('Viewing profile of', userName);
+        }
+
+        function acceptFriendRequest(userName) {
+            if (window.authManager) {
+                window.authManager.showNotification(`You are now friends with ${userName}!`, 'success');
+            }
+            
+            // Remove the request from the list
+            event.target.closest('.friend-request').remove();
+        }
+
+        function declineFriendRequest(userName) {
+            // Remove the request from the list
+            event.target.closest('.friend-request').remove();
+        }
+
+        function watchAnime(animeTitle) {
+            // Redirect to anime watching page
+            window.location.href = `anime-detail.html?title=${encodeURIComponent(animeTitle)}`;
+        }
+
+        // Initialize discover manager
+        document.addEventListener('DOMContentLoaded', () => {
+            window.discoverManager = new DiscoverManager();
+        });
+    </script>
+
+    <style>
+        .discover-header {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-secondary) 100%);
+        }
+
+        .header-subtitle {
+            color: var(--text-secondary);
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        .discover-content {
+            padding: 80px 0;
+        }
+
+        .discover-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 50px;
+            border-bottom: 2px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-description {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .recommendation-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .recommendation-reason {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .interest-matching {
+            margin-top: 60px;
+        }
+
+        .interest-matching h3 {
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        .matching-users {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .user-match-card {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .user-match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .user-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .user-header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .match-details {
+            margin-bottom: 20px;
+        }
+
+        .common-interests {
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .mutual-friends {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .connect-btn, .message-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .connect-btn {
+            background: var(--gradient-2);
+            color: white;
+        }
+
+        .message-btn {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+        }
+
+        .connect-btn:hover, .message-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .friend-search-bar {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .friend-search-bar i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .friend-search-bar input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .search-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .search-filters select {
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .friend-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .friend-suggestion-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .suggestion-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            position: relative;
+        }
+
+        .user-avatar img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .status-dot {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--bg-secondary);
+        }
+
+        .status-dot.online {
+            background: #4caf50;
+        }
+
+        .status-dot.offline {
+            background: #757575;
+        }
+
+        .user-interests {
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .mutual-info {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .suggestion-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .add-friend-btn, .view-profile-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-friend-btn {
+            background: var(--primary-color);
+            color: white;
+            flex: 1;
+        }
+
+        .view-profile-btn {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            width: 40px;
+        }
+
+        .friend-request {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .friend-request img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .request-info {
+            flex: 1;
+        }
+
+        .request-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .request-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .accept-btn, .decline-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .accept-btn {
+            background: #4caf50;
+            color: white;
+        }
+
+        .decline-btn {
+            background: #f44336;
+            color: white;
+        }
+
+        .communities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .community-card {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .community-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+
+        .community-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .community-header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+
+        .community-info h3 {
+            margin-bottom: 5px;
+        }
+
+        .community-info p {
+            color: var(--text-secondary);
+        }
+
+        .community-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .community-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .community-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .join-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .join-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .create-community {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .create-community-btn {
+            padding: 15px 30px;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .create-community-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .trending-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .trending-category h3 {
+            margin-bottom: 25px;
+            color: var(--primary-color);
+        }
+
+        .trending-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .trending-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px var(--shadow-color);
+        }
+
+        .trending-rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            min-width: 40px;
+        }
+
+        .trending-content {
+            flex: 1;
+        }
+
+        .trending-content h4 {
+            margin-bottom: 8px;
+        }
+
+        .trending-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .trending-engagement span {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .rising-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .rising-user img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .rising-user .user-info {
+            flex: 1;
+        }
+
+        .follow-btn {
+            padding: 8px 16px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .discover-tabs {
+                gap: 10px;
+            }
+
+            .tab-btn {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+
+            .recommendation-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .matching-users {
+                grid-template-columns: 1fr;
+            }
+
+            .trending-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .trending-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</body>
+</html>

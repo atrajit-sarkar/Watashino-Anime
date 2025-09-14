@@ -1,0 +1,903 @@
+/* ===== ANIME SPECIFIC ANIMATIONS ===== */
+
+/* Naruto-inspired effects */
+.naruto-effects {
+    position: relative;
+}
+
+.naruto-effects::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: linear-gradient(45deg, #ff6b35, #f7931e);
+    border-radius: inherit;
+    z-index: -1;
+    filter: blur(20px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.naruto-effects:hover::before {
+    opacity: 0.7;
+    animation: chakraFlow 2s ease-in-out infinite;
+}
+
+@keyframes chakraFlow {
+    0%, 100% { 
+        transform: scale(1) rotate(0deg);
+        filter: blur(20px) hue-rotate(0deg);
+    }
+    50% { 
+        transform: scale(1.1) rotate(180deg);
+        filter: blur(25px) hue-rotate(90deg);
+    }
+}
+
+/* Rasengan effect */
+.rasengan-effect {
+    position: relative;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.rasengan-effect::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, #4fc3f7, #29b6f6, #03a9f4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.5s ease;
+    z-index: -1;
+}
+
+.rasengan-effect:hover::before {
+    width: 200%;
+    height: 200%;
+    animation: rasenganSpin 1s linear infinite;
+}
+
+@keyframes rasenganSpin {
+    0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+    50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.1); }
+    100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+}
+
+/* Dragon Ball energy effects */
+.dragon-ball-energy {
+    position: relative;
+    overflow: hidden;
+}
+
+.dragon-ball-energy::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, transparent 30%, #ffeb3b 31%, #ffeb3b 32%, transparent 33%),
+                radial-gradient(circle, transparent 40%, #ff9800 41%, #ff9800 42%, transparent 43%);
+    animation: energyPulse 2s ease-in-out infinite;
+    opacity: 0;
+    z-index: -1;
+}
+
+.dragon-ball-energy:hover::before {
+    opacity: 0.8;
+}
+
+@keyframes energyPulse {
+    0%, 100% { 
+        transform: scale(0.8) rotate(0deg);
+        opacity: 0.3;
+    }
+    50% { 
+        transform: scale(1.2) rotate(180deg);
+        opacity: 0.8;
+    }
+}
+
+/* Kamehameha wave effect */
+.kamehameha-wave {
+    position: relative;
+    overflow: hidden;
+}
+
+.kamehameha-wave::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(33, 150, 243, 0.4) 25%, 
+        rgba(33, 150, 243, 0.8) 50%, 
+        rgba(33, 150, 243, 0.4) 75%, 
+        transparent 100%);
+    transition: left 0.6s ease;
+}
+
+.kamehameha-wave:hover::after {
+    left: 100%;
+}
+
+/* Demon Slayer breathing effects */
+.breathing-effect {
+    position: relative;
+}
+
+.breathing-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        rgba(76, 175, 80, 0.2) 0%, 
+        rgba(139, 195, 74, 0.2) 25%,
+        rgba(255, 193, 7, 0.2) 50%,
+        rgba(255, 152, 0, 0.2) 75%,
+        rgba(244, 67, 54, 0.2) 100%);
+    border-radius: inherit;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.4s ease;
+    z-index: -1;
+}
+
+.breathing-effect:hover::before {
+    opacity: 1;
+    transform: scale(1);
+    animation: breathingFlow 3s ease-in-out infinite;
+}
+
+@keyframes breathingFlow {
+    0%, 100% { 
+        filter: hue-rotate(0deg) brightness(1);
+    }
+    33% { 
+        filter: hue-rotate(120deg) brightness(1.2);
+    }
+    66% { 
+        filter: hue-rotate(240deg) brightness(0.8);
+    }
+}
+
+/* Water breathing style */
+.water-breathing {
+    position: relative;
+    overflow: hidden;
+}
+
+.water-breathing::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg, 
+        rgba(33, 150, 243, 0.6) 0%,
+        rgba(3, 169, 244, 0.4) 50%,
+        transparent 100%);
+    transition: top 0.6s ease;
+    z-index: -1;
+}
+
+.water-breathing:hover::before {
+    top: 0;
+    animation: waterFlow 2s ease-in-out infinite;
+}
+
+@keyframes waterFlow {
+    0%, 100% { 
+        transform: scaleY(1) skewX(0deg);
+    }
+    25% { 
+        transform: scaleY(1.1) skewX(2deg);
+    }
+    75% { 
+        transform: scaleY(0.9) skewX(-2deg);
+    }
+}
+
+/* Fire breathing style */
+.fire-breathing {
+    position: relative;
+}
+
+.fire-breathing::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: linear-gradient(0deg, 
+        #ff5722 0%, 
+        #ff9800 30%, 
+        #ffeb3b 60%, 
+        transparent 100%);
+    transition: height 0.4s ease;
+    z-index: -1;
+}
+
+.fire-breathing:hover::after {
+    height: 100%;
+    animation: flameFlicker 1.5s ease-in-out infinite;
+}
+
+@keyframes flameFlicker {
+    0%, 100% { 
+        transform: scaleX(1) scaleY(1);
+        filter: brightness(1);
+    }
+    25% { 
+        transform: scaleX(1.05) scaleY(1.1);
+        filter: brightness(1.2);
+    }
+    75% { 
+        transform: scaleX(0.95) scaleY(0.9);
+        filter: brightness(0.8);
+    }
+}
+
+/* Thunder breathing style */
+.thunder-breathing {
+    position: relative;
+}
+
+.thunder-breathing::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        transparent 0%, 
+        rgba(255, 235, 59, 0.8) 10%, 
+        transparent 20%,
+        transparent 30%, 
+        rgba(255, 193, 7, 0.6) 40%, 
+        transparent 50%);
+    border-radius: inherit;
+    opacity: 0;
+    z-index: -1;
+}
+
+.thunder-breathing:hover::before {
+    animation: thunderStrike 0.8s ease-in-out infinite;
+}
+
+@keyframes thunderStrike {
+    0%, 90%, 100% { 
+        opacity: 0;
+    }
+    5%, 15% { 
+        opacity: 1;
+        transform: translateX(2px);
+    }
+    10% { 
+        opacity: 0.5;
+        transform: translateX(-2px);
+    }
+}
+
+/* Anime sparkle effects */
+.sparkle-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.sparkle-effect::before,
+.sparkle-effect::after {
+    content: '✨';
+    position: absolute;
+    color: #ffeb3b;
+    font-size: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.sparkle-effect::before {
+    top: 20%;
+    left: 20%;
+    animation: sparkle1 2s ease-in-out infinite;
+}
+
+.sparkle-effect::after {
+    bottom: 20%;
+    right: 20%;
+    animation: sparkle2 2s ease-in-out infinite 0.5s;
+}
+
+@keyframes sparkle1 {
+    0%, 100% { 
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% { 
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+    }
+}
+
+@keyframes sparkle2 {
+    0%, 100% { 
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% { 
+        opacity: 1;
+        transform: scale(1.2) rotate(-180deg);
+    }
+}
+
+/* Sharingan effect */
+.sharingan-effect {
+    position: relative;
+    border-radius: 50%;
+}
+
+.sharingan-effect::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, 
+        #000 20%, 
+        #ff0000 21%, 
+        #ff0000 40%, 
+        #000 41%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.sharingan-effect:hover::before {
+    opacity: 0.8;
+    animation: sharinganSpin 3s linear infinite;
+}
+
+@keyframes sharinganSpin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Card hover animations */
+.anime-card-hover {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.anime-card-hover:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.anime-card-hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.1) 50%, 
+        transparent 100%);
+    transition: left 0.5s ease;
+    z-index: 1;
+}
+
+.anime-card-hover:hover::before {
+    left: 100%;
+}
+
+/* Floating animation for background elements */
+.floating-anime-element {
+    position: absolute;
+    animation: floatingAnime 8s ease-in-out infinite;
+    opacity: 0.1;
+}
+
+@keyframes floatingAnime {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% { 
+        transform: translateY(-20px) rotate(90deg);
+    }
+    50% { 
+        transform: translateY(-40px) rotate(180deg);
+    }
+    75% { 
+        transform: translateY(-20px) rotate(270deg);
+    }
+}
+
+/* Text glow effects */
+.glow-text {
+    text-shadow: 
+        0 0 5px currentColor,
+        0 0 10px currentColor,
+        0 0 15px currentColor;
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+    from { 
+        text-shadow: 
+            0 0 5px currentColor,
+            0 0 10px currentColor,
+            0 0 15px currentColor;
+    }
+    to { 
+        text-shadow: 
+            0 0 10px currentColor,
+            0 0 20px currentColor,
+            0 0 30px currentColor;
+    }
+}
+
+/* Loading animations */
+.anime-loading {
+    position: relative;
+}
+
+.anime-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    border: 3px solid transparent;
+    border-top: 3px solid #ff6b6b;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: animeLoading 1s linear infinite;
+}
+
+@keyframes animeLoading {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Button special effects */
+.special-btn {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.special-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.3) 50%, 
+        transparent 100%);
+    transition: left 0.5s ease;
+}
+
+.special-btn:hover::before {
+    left: 100%;
+}
+
+.special-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   ENHANCED CHARACTER ANIMATIONS
+   ============================================ */
+
+/* Character-specific hover effects */
+.naruto-character {
+    animation: narutoRun 4s linear infinite;
+}
+
+.goku-character {
+    animation: gokuFloat 3s ease-in-out infinite;
+}
+
+.luffy-character {
+    animation: luffyStretch 5s ease-in-out infinite;
+}
+
+.tanjiro-character {
+    animation: tanjiroWater 4s ease-in-out infinite;
+}
+
+.ichigo-character {
+    animation: ichigoSlash 3s ease-in-out infinite;
+}
+
+@keyframes narutoRun {
+    0% { transform: translateX(-20px) scaleX(1); }
+    50% { transform: translateX(20px) scaleX(1.05) rotateZ(2deg); }
+    100% { transform: translateX(-20px) scaleX(1); }
+}
+
+@keyframes gokuFloat {
+    0%, 100% { 
+        transform: translateY(0px) scale(1);
+        filter: brightness(1) drop-shadow(0 0 15px rgba(255,215,0,0.4));
+    }
+    50% { 
+        transform: translateY(-15px) scale(1.02);
+        filter: brightness(1.1) drop-shadow(0 0 25px rgba(255,215,0,0.6));
+    }
+}
+
+@keyframes luffyStretch {
+    0%, 100% { transform: scaleY(1) scaleX(1); }
+    25% { transform: scaleY(1.1) scaleX(0.95); }
+    50% { transform: scaleY(0.9) scaleX(1.05); }
+    75% { transform: scaleY(1.05) scaleX(0.98); }
+}
+
+@keyframes tanjiroWater {
+    0%, 100% { 
+        filter: hue-rotate(0deg) blur(0px);
+        transform: scale(1) rotate(0deg);
+    }
+    25% { 
+        filter: hue-rotate(90deg) blur(0.5px);
+        transform: scale(1.02) rotate(1deg);
+    }
+    50% { 
+        filter: hue-rotate(180deg) blur(0px);
+        transform: scale(1.05) rotate(0deg);
+    }
+    75% { 
+        filter: hue-rotate(270deg) blur(0.5px);
+        transform: scale(1.02) rotate(-1deg);
+    }
+}
+
+@keyframes ichigoSlash {
+    0%, 100% { 
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    25% { 
+        transform: rotate(5deg) scale(1.03);
+        opacity: 0.9;
+    }
+    50% { 
+        transform: rotate(-3deg) scale(1.02);
+        opacity: 0.95;
+    }
+    75% { 
+        transform: rotate(2deg) scale(1.01);
+        opacity: 0.92;
+    }
+}
+
+/* Element-based effects */
+.fire-effect {
+    animation: fireFlicker 1.5s ease-in-out infinite;
+}
+
+@keyframes fireFlicker {
+    0%, 100% { 
+        filter: hue-rotate(0deg) brightness(1);
+        text-shadow: 0 0 8px rgba(255,69,0,0.6);
+    }
+    25% { 
+        filter: hue-rotate(10deg) brightness(1.05);
+        text-shadow: 0 0 12px rgba(255,140,0,0.7);
+    }
+    50% { 
+        filter: hue-rotate(20deg) brightness(1.1);
+        text-shadow: 0 0 16px rgba(255,215,0,0.8);
+    }
+    75% { 
+        filter: hue-rotate(10deg) brightness(1.05);
+        text-shadow: 0 0 12px rgba(255,140,0,0.7);
+    }
+}
+
+.water-effect {
+    animation: waterFlow 3s ease-in-out infinite;
+}
+
+@keyframes waterFlow {
+    0%, 100% { 
+        filter: hue-rotate(0deg) blur(0px);
+        text-shadow: 0 0 8px rgba(0,191,255,0.5);
+    }
+    33% { 
+        filter: hue-rotate(60deg) blur(0.3px);
+        text-shadow: 0 0 12px rgba(30,144,255,0.6);
+    }
+    66% { 
+        filter: hue-rotate(120deg) blur(0px);
+        text-shadow: 0 0 16px rgba(65,105,225,0.7);
+    }
+}
+
+.lightning-effect {
+    animation: lightningStrike 2s ease-in-out infinite;
+}
+
+@keyframes lightningStrike {
+    0%, 90%, 100% { 
+        filter: brightness(1);
+        text-shadow: 0 0 4px rgba(255,255,0,0.4);
+    }
+    5%, 15% { 
+        filter: brightness(1.5);
+        text-shadow: 0 0 15px rgba(255,255,0,0.8), 0 0 25px rgba(255,255,255,0.6);
+    }
+}
+
+/* Special attack animations */
+.kamehameha-effect {
+    animation: kamehameha 4s ease-in-out infinite;
+}
+
+@keyframes kamehameha {
+    0%, 80%, 100% { 
+        transform: scale(1);
+        filter: brightness(1);
+        text-shadow: 0 0 8px rgba(0,191,255,0.5);
+    }
+    85% { 
+        transform: scale(1.05);
+        filter: brightness(1.3);
+        text-shadow: 0 0 20px rgba(0,191,255,0.8), 0 0 35px rgba(255,255,255,0.6);
+    }
+    90% { 
+        transform: scale(1.1);
+        filter: brightness(1.6);
+        text-shadow: 0 0 30px rgba(0,191,255,1), 0 0 50px rgba(255,255,255,0.8);
+    }
+}
+
+.rasengan-spin {
+    animation: rasenganSpin 2s linear infinite;
+}
+
+@keyframes rasenganSpin {
+    0% { 
+        transform: rotate(0deg) scale(1);
+        box-shadow: 0 0 15px rgba(0,191,255,0.5);
+    }
+    50% { 
+        transform: rotate(180deg) scale(1.03);
+        box-shadow: 0 0 25px rgba(0,191,255,0.7), inset 0 0 15px rgba(255,255,255,0.2);
+    }
+    100% { 
+        transform: rotate(360deg) scale(1);
+        box-shadow: 0 0 15px rgba(0,191,255,0.5);
+    }
+}
+
+/* Energy aura effects */
+.energy-aura {
+    position: relative;
+}
+
+.energy-aura::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    background: radial-gradient(ellipse at center, rgba(255,215,0,0.2), transparent 60%);
+    border-radius: inherit;
+    animation: auraGlow 2s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes auraGlow {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.2;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.5;
+    }
+}
+
+/* Interactive hover effects */
+.anime-card:hover .character-effect {
+    animation: characterHover 0.6s ease-in-out forwards;
+}
+
+@keyframes characterHover {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.05) rotate(1deg); }
+    100% { transform: scale(1.03) rotate(0.5deg); }
+}
+
+/* Power-up transformation */
+.power-up {
+    animation: powerTransform 2s ease-in-out forwards;
+}
+
+@keyframes powerTransform {
+    0% {
+        transform: scale(1) rotate(0deg);
+        filter: brightness(1) blur(0px);
+    }
+    30% {
+        transform: scale(0.9) rotate(90deg);
+        filter: brightness(1.5) blur(1px);
+    }
+    60% {
+        transform: scale(1.2) rotate(180deg);
+        filter: brightness(2) blur(0px);
+    }
+    100% {
+        transform: scale(1.1) rotate(180deg);
+        filter: brightness(1.2) blur(0px);
+    }
+}
+
+/* Battle scene flash */
+.battle-flash {
+    position: relative;
+    overflow: hidden;
+}
+
+.battle-flash::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: flashMove 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes flashMove {
+    0%, 90%, 100% { left: -100%; }
+    10%, 20% { left: 100%; }
+}
+
+/* Emotion effects */
+.excited {
+    animation: excitement 1s ease-in-out infinite;
+}
+
+@keyframes excitement {
+    0%, 100% { 
+        transform: scale(1);
+        filter: brightness(1) hue-rotate(0deg);
+    }
+    50% { 
+        transform: scale(1.03);
+        filter: brightness(1.1) hue-rotate(10deg);
+    }
+}
+
+.angry {
+    animation: anger 0.4s ease-in-out infinite;
+}
+
+@keyframes anger {
+    0%, 100% { 
+        transform: translateX(0px);
+        filter: hue-rotate(0deg) brightness(1);
+    }
+    25% { 
+        transform: translateX(-1px);
+        filter: hue-rotate(15deg) brightness(1.05);
+    }
+    75% { 
+        transform: translateX(1px);
+        filter: hue-rotate(-15deg) brightness(1.05);
+    }
+}
+
+/* Speed effect */
+.speed-lines {
+    position: relative;
+}
+
+.speed-lines::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        30deg,
+        transparent,
+        transparent 1px,
+        rgba(255,255,255,0.1) 1px,
+        rgba(255,255,255,0.1) 2px
+    );
+    animation: speedMove 0.2s linear infinite;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.speed-lines:hover::before {
+    opacity: 1;
+}
+
+@keyframes speedMove {
+    0% { transform: translateX(0px) translateY(0px); }
+    100% { transform: translateX(10px) translateY(10px); }
+}
+
+/* Slice effect */
+.slice-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.slice-effect::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -100%;
+    width: 200%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    animation: slice 0.8s ease-out;
+    transform: translateY(-50%) rotate(-10deg);
+    opacity: 0;
+}
+
+.slice-effect:hover::before {
+    animation: slice 0.8s ease-out;
+    opacity: 1;
+}
+
+@keyframes slice {
+    0% { left: -100%; opacity: 0; }
+    50% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+}
+
+/* Responsive animations */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

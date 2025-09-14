@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watashino Anime - Your Ultimate Anime Destination</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="anime-loader">
+            <div class="rasengan"></div>
+            <p>Loading Your Anime World...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>私の<span class="highlight">Anime</span></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="pages/animes.html" class="nav-link">Animes</a></li>
+                <li><a href="pages/discover.html" class="nav-link">Discover</a></li>
+                <li><a href="pages/about.html" class="nav-link">About</a></li>
+                <li><a href="pages/profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                </button>
+                <button class="login-btn" id="login-btn">Login</button>
+                <button class="signup-btn" id="signup-btn">Sign Up</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="floating-elements">
+                <div class="floating-element naruto-leaf"></div>
+                <div class="floating-element dragon-ball"></div>
+                <div class="floating-element demon-slayer-symbol"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Welcome to Your <span class="gradient-text">Anime Universe</span>
+            </h1>
+            <p class="hero-subtitle">
+                Discover, watch, and immerse yourself in the world of anime. Connect with fellow otakus and build your legendary watchlist.
+            </p>
+            <div class="hero-buttons">
+                <button class="cta-primary" onclick="scrollToSection('featured')">
+                    <i class="fas fa-play"></i>
+                    Start Watching
+                </button>
+                <button class="cta-secondary" onclick="openSignupModal()">
+                    <i class="fas fa-user-plus"></i>
+                    Join Community
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section id="featured" class="featured-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon">⭐</span>
+                Featured Animes
+            </h2>
+            <div class="featured-grid">
+                <div class="featured-card main-featured">
+                    <div class="card-image">
+                        <img src="https://via.placeholder.com/600x400/1a1a2e/ffffff?text=Demon+Slayer" alt="Demon Slayer">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Demon Slayer: Kimetsu no Yaiba</h3>
+                        <p>Follow Tanjiro's journey to save his sister and defeat demons in this breathtaking adventure.</p>
+                        <div class="card-stats">
+                            <span class="rating">⭐ 9.3</span>
+                            <span class="episodes">44 Episodes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="featured-card">
+                    <div class="card-image">
+                        <img src="https://via.placeholder.com/300x400/0f3460/ffffff?text=Naruto" alt="Naruto">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Naruto</h3>
+                        <p>The ninja who never gives up</p>
+                        <div class="card-stats">
+                            <span class="rating">⭐ 8.7</span>
+                            <span class="episodes">720 Episodes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="featured-card">
+                    <div class="card-image">
+                        <img src="https://via.placeholder.com/300x400/16213e/ffffff?text=Dragon+Ball" alt="Dragon Ball">
+                        <div class="play-overlay">
+                            <button class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Dragon Ball Z</h3>
+                        <p>Power levels over 9000!</p>
+                        <div class="card-stats">
+                            <span class="rating">⭐ 9.0</span>
+                            <span class="episodes">291 Episodes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon">🎭</span>
+                Browse by Genre
+            </h2>
+            <div class="categories-grid">
+                <div class="category-card" data-genre="action">
+                    <div class="category-icon">⚔️</div>
+                    <h3>Action</h3>
+                    <p>Epic battles and adventures</p>
+                </div>
+                <div class="category-card" data-genre="romance">
+                    <div class="category-icon">💖</div>
+                    <h3>Romance</h3>
+                    <p>Heartwarming love stories</p>
+                </div>
+                <div class="category-card" data-genre="comedy">
+                    <div class="category-icon">😄</div>
+                    <h3>Comedy</h3>
+                    <p>Laugh until you cry</p>
+                </div>
+                <div class="category-card" data-genre="fantasy">
+                    <div class="category-icon">🔮</div>
+                    <h3>Fantasy</h3>
+                    <p>Magical worlds await</p>
+                </div>
+                <div class="category-card" data-genre="slice-of-life">
+                    <div class="category-icon">🌸</div>
+                    <h3>Slice of Life</h3>
+                    <p>Beautiful everyday moments</p>
+                </div>
+                <div class="category-card" data-genre="sci-fi">
+                    <div class="category-icon">🚀</div>
+                    <h3>Sci-Fi</h3>
+                    <p>Future technologies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="10000">0</div>
+                    <div class="stat-label">Anime Episodes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="50000">0</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label">Anime Series</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="99">0</div>
+                    <div class="stat-label">User Satisfaction</div>
+                    <span class="stat-suffix">%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back!</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <p class="modal-footer">
+                Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join the Community!</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+            </form>
+            <p class="modal-footer">
+                Already have an account? <a href="#" onclick="switchToLogin()">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>私の<span class="highlight">Anime</span></h3>
+                    <p>Your ultimate destination for anime streaming and community.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="pages/animes.html">Browse Animes</a></li>
+                        <li><a href="pages/discover.html">Discover</a></li>
+                        <li><a href="pages/about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="pages/profile.html">Profile</a></li>
+                        <li><a href="#" onclick="openSignupModal()">Join Us</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Watashino Anime. Made with ❤️ for anime lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/social.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>

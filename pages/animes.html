@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Animes - Watashino Anime</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>私の<span class="highlight">Anime</span></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="animes.html" class="nav-link active">Animes</a></li>
+                <li><a href="discover.html" class="nav-link">Discover</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                </button>
+                <button class="login-btn" id="login-btn">Login</button>
+                <button class="signup-btn" id="signup-btn">Sign Up</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="anime-header">
+        <div class="container">
+            <h1 class="gradient-text">Explore Anime Universe</h1>
+            <p class="header-subtitle">Discover thousands of anime series and movies</p>
+            
+            <!-- Search and Filters -->
+            <div class="search-filters">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="anime-search" placeholder="Search for anime...">
+                </div>
+                <div class="filter-controls">
+                    <select id="genre-filter" class="filter-select">
+                        <option value="">All Genres</option>
+                        <option value="action">Action</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                        <option value="fantasy">Fantasy</option>
+                        <option value="romance">Romance</option>
+                        <option value="sci-fi">Sci-Fi</option>
+                        <option value="slice-of-life">Slice of Life</option>
+                        <option value="supernatural">Supernatural</option>
+                    </select>
+                    <select id="status-filter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="completed">Completed</option>
+                        <option value="upcoming">Upcoming</option>
+                    </select>
+                    <select id="year-filter" class="filter-select">
+                        <option value="">All Years</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                    </select>
+                    <select id="sort-filter" class="filter-select">
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="title">Title A-Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section class="trending-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon">🔥</span>
+                Trending Now
+            </h2>
+            <div class="trending-carousel">
+                <div class="carousel-container">
+                    <div class="anime-card trending-card naruto-effects" data-anime-id="1">
+                        <div class="card-image">
+                            <img src="https://via.placeholder.com/300x400/ff6b35/ffffff?text=Demon+Slayer" alt="Demon Slayer">
+                            <div class="card-overlay">
+                                <button class="play-btn" onclick="watchAnime(1)">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="favorite-btn" onclick="toggleFavorite(1)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="card-badge trending">Trending #1</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Demon Slayer: Kimetsu no Yaiba</h3>
+                            <p class="card-genre">Action • Supernatural</p>
+                            <div class="card-stats">
+                                <span class="rating">⭐ 9.3</span>
+                                <span class="episodes">44 Episodes</span>
+                                <span class="year">2019</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="anime-card trending-card dragon-ball-energy" data-anime-id="2">
+                        <div class="card-image">
+                            <img src="https://via.placeholder.com/300x400/4169e1/ffffff?text=Attack+on+Titan" alt="Attack on Titan">
+                            <div class="card-overlay">
+                                <button class="play-btn" onclick="watchAnime(2)">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="favorite-btn" onclick="toggleFavorite(2)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="card-badge trending">Trending #2</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Attack on Titan</h3>
+                            <p class="card-genre">Action • Drama</p>
+                            <div class="card-stats">
+                                <span class="rating">⭐ 9.5</span>
+                                <span class="episodes">87 Episodes</span>
+                                <span class="year">2013</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="anime-card trending-card breathing-effect" data-anime-id="3">
+                        <div class="card-image">
+                            <img src="https://via.placeholder.com/300x400/32cd32/ffffff?text=Jujutsu+Kaisen" alt="Jujutsu Kaisen">
+                            <div class="card-overlay">
+                                <button class="play-btn" onclick="watchAnime(3)">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="favorite-btn" onclick="toggleFavorite(3)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="card-badge trending">Trending #3</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Jujutsu Kaisen</h3>
+                            <p class="card-genre">Action • Supernatural</p>
+                            <div class="card-stats">
+                                <span class="rating">⭐ 9.1</span>
+                                <span class="episodes">24 Episodes</span>
+                                <span class="year">2020</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Anime Grid -->
+    <section class="anime-grid-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">All Animes</h2>
+                <div class="view-controls">
+                    <button class="view-btn active" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="anime-grid" id="anime-grid">
+                <!-- Anime cards will be populated by JavaScript -->
+            </div>
+
+            <div class="load-more-container">
+                <button class="load-more-btn" id="load-more">
+                    <i class="fas fa-plus"></i>
+                    Load More Anime
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>私の<span class="highlight">Anime</span></h3>
+                    <p>Your ultimate destination for anime streaming and community.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="animes.html">Browse Animes</a></li>
+                        <li><a href="discover.html">Discover</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="#" onclick="openSignupModal()">Join Us</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Watashino Anime. Made with ❤️ for anime lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back!</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <p class="modal-footer">
+                Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join the Community!</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+            </form>
+            <p class="modal-footer">
+                Already have an account? <a href="#" onclick="switchToLogin()">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/animations.js"></script>
+
+    <script>
+        // Anime data and functionality
+        const animeDatabase = [
+            {
+                id: 1,
+                title: "Demon Slayer: Kimetsu no Yaiba",
+                genre: ["action", "supernatural"],
+                rating: 9.3,
+                episodes: 44,
+                year: 2023,
+                status: "completed",
+                image: "https://via.placeholder.com/300x400/ff6b35/ffffff?text=Demon+Slayer",
+                description: "Follow Tanjiro's journey to save his sister and defeat demons."
+            },
+            {
+                id: 2,
+                title: "Attack on Titan",
+                genre: ["action", "drama"],
+                rating: 9.5,
+                episodes: 87,
+                year: 2013,
+                status: "completed",
+                image: "https://via.placeholder.com/300x400/4169e1/ffffff?text=Attack+on+Titan",
+                description: "Humanity fights for survival against giant titans."
+            },
+            {
+                id: 3,
+                title: "Jujutsu Kaisen",
+                genre: ["action", "supernatural"],
+                rating: 9.1,
+                episodes: 24,
+                year: 2020,
+                status: "ongoing",
+                image: "https://via.placeholder.com/300x400/32cd32/ffffff?text=Jujutsu+Kaisen",
+                description: "Students fight cursed spirits in modern Japan."
+            },
+            {
+                id: 4,
+                title: "One Piece",
+                genre: ["action", "adventure"],
+                rating: 8.9,
+                episodes: 1000,
+                year: 1999,
+                status: "ongoing",
+                image: "https://via.placeholder.com/300x400/ff4500/ffffff?text=One+Piece",
+                description: "Luffy's adventure to become the Pirate King."
+            },
+            {
+                id: 5,
+                title: "My Hero Academia",
+                genre: ["action", "supernatural"],
+                rating: 8.7,
+                episodes: 138,
+                year: 2016,
+                status: "ongoing",
+                image: "https://via.placeholder.com/300x400/00bfff/ffffff?text=My+Hero+Academia",
+                description: "In a world of heroes, a boy without powers dreams of becoming one."
+            },
+            {
+                id: 6,
+                title: "Naruto",
+                genre: ["action", "adventure"],
+                rating: 8.8,
+                episodes: 720,
+                year: 2002,
+                status: "completed",
+                image: "https://via.placeholder.com/300x400/ff6347/ffffff?text=Naruto",
+                description: "A young ninja's journey to become Hokage."
+            },
+            {
+                id: 7,
+                title: "Dragon Ball Z",
+                genre: ["action", "adventure"],
+                rating: 9.0,
+                episodes: 291,
+                year: 1989,
+                status: "completed",
+                image: "https://via.placeholder.com/300x400/ffa500/ffffff?text=Dragon+Ball+Z",
+                description: "Goku and friends defend Earth from powerful enemies."
+            },
+            {
+                id: 8,
+                title: "Death Note",
+                genre: ["drama", "supernatural"],
+                rating: 9.2,
+                episodes: 37,
+                year: 2006,
+                status: "completed",
+                image: "https://via.placeholder.com/300x400/800080/ffffff?text=Death+Note",
+                description: "A student discovers a notebook that can kill anyone."
+            }
+        ];
+
+        let currentPage = 1;
+        let itemsPerPage = 12;
+        let filteredAnime = [...animeDatabase];
+
+        function renderAnimeGrid() {
+            const grid = document.getElementById('anime-grid');
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const animeToShow = filteredAnime.slice(startIndex, endIndex);
+
+            animeToShow.forEach(anime => {
+                const animeCard = createAnimeCard(anime);
+                grid.appendChild(animeCard);
+            });
+
+            // Hide load more button if no more items
+            const loadMoreBtn = document.getElementById('load-more');
+            if (endIndex >= filteredAnime.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'block';
+            }
+        }
+
+        function createAnimeCard(anime) {
+            const card = document.createElement('div');
+            card.className = 'anime-card anime-card-hover';
+            card.dataset.animeId = anime.id;
+
+            card.innerHTML = `
+                <div class="card-image">
+                    <img src="${anime.image}" alt="${anime.title}">
+                    <div class="card-overlay">
+                        <button class="play-btn" onclick="watchAnime(${anime.id})">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="favorite-btn" onclick="toggleFavorite(${anime.id})">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="card-badge status">${anime.status}</div>
+                </div>
+                <div class="card-content">
+                    <h3>${anime.title}</h3>
+                    <p class="card-genre">${anime.genre.join(' • ')}</p>
+                    <div class="card-stats">
+                        <span class="rating">⭐ ${anime.rating}</span>
+                        <span class="episodes">${anime.episodes} Episodes</span>
+                        <span class="year">${anime.year}</span>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function filterAnime() {
+            const searchTerm = document.getElementById('anime-search').value.toLowerCase();
+            const genreFilter = document.getElementById('genre-filter').value;
+            const statusFilter = document.getElementById('status-filter').value;
+            const yearFilter = document.getElementById('year-filter').value;
+            const sortFilter = document.getElementById('sort-filter').value;
+
+            filteredAnime = animeDatabase.filter(anime => {
+                const matchesSearch = anime.title.toLowerCase().includes(searchTerm);
+                const matchesGenre = !genreFilter || anime.genre.includes(genreFilter);
+                const matchesStatus = !statusFilter || anime.status === statusFilter;
+                const matchesYear = !yearFilter || anime.year.toString() === yearFilter;
+
+                return matchesSearch && matchesGenre && matchesStatus && matchesYear;
+            });
+
+            // Sort results
+            filteredAnime.sort((a, b) => {
+                switch (sortFilter) {
+                    case 'newest':
+                        return b.year - a.year;
+                    case 'rating':
+                        return b.rating - a.rating;
+                    case 'title':
+                        return a.title.localeCompare(b.title);
+                    case 'popular':
+                    default:
+                        return b.rating - a.rating; // Use rating as popularity metric
+                }
+            });
+
+            // Reset grid and pagination
+            document.getElementById('anime-grid').innerHTML = '';
+            currentPage = 1;
+            renderAnimeGrid();
+        }
+
+        function watchAnime(animeId) {
+            // Create anime detail page URL with Google Drive integration
+            const anime = animeDatabase.find(a => a.id === animeId);
+            if (anime) {
+                // For demo purposes, use the test.html file structure
+                window.location.href = `anime-detail.html?id=${animeId}`;
+            }
+        }
+
+        function toggleFavorite(animeId) {
+            if (!authManager.isLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+
+            const favoriteBtn = document.querySelector(`[data-anime-id="${animeId}"] .favorite-btn i`);
+            if (favoriteBtn.classList.contains('far')) {
+                favoriteBtn.className = 'fas fa-heart';
+                favoriteBtn.style.color = '#ff6b6b';
+            } else {
+                favoriteBtn.className = 'far fa-heart';
+                favoriteBtn.style.color = '';
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            renderAnimeGrid();
+
+            // Search and filter event listeners
+            document.getElementById('anime-search').addEventListener('input', filterAnime);
+            document.getElementById('genre-filter').addEventListener('change', filterAnime);
+            document.getElementById('status-filter').addEventListener('change', filterAnime);
+            document.getElementById('year-filter').addEventListener('change', filterAnime);
+            document.getElementById('sort-filter').addEventListener('change', filterAnime);
+
+            // Load more button
+            document.getElementById('load-more').addEventListener('click', function() {
+                currentPage++;
+                renderAnimeGrid();
+            });
+
+            // View toggle
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const view = this.dataset.view;
+                    const grid = document.getElementById('anime-grid');
+                    if (view === 'list') {
+                        grid.classList.add('list-view');
+                    } else {
+                        grid.classList.remove('list-view');
+                    }
+                });
+            });
+        });
+    </script>
+
+    <style>
+        .anime-header {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-secondary) 100%);
+        }
+
+        .header-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+
+        .search-filters {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-bar {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .filter-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-select {
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .trending-section {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+        }
+
+        .trending-carousel {
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 30px;
+            min-width: max-content;
+        }
+
+        .trending-card {
+            min-width: 300px;
+            flex-shrink: 0;
+        }
+
+        .anime-grid-section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .view-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn.active,
+        .view-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .anime-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .anime-grid.list-view .anime-card {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .anime-grid.list-view .card-image {
+            width: 150px;
+            flex-shrink: 0;
+        }
+
+        .anime-grid.list-view .card-content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        .anime-card {
+            background: var(--bg-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .anime-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .anime-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .play-btn, .favorite-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn {
+            background: var(--gradient-2);
+        }
+
+        .favorite-btn {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .play-btn:hover, .favorite-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .card-badge.trending {
+            background: var(--gradient-2);
+            color: white;
+        }
+
+        .card-badge.status {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .card-genre {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-transform: capitalize;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .rating {
+            color: var(--accent-color) !important;
+            font-weight: 600;
+        }
+
+        .load-more-container {
+            text-align: center;
+        }
+
+        .load-more-btn {
+            padding: 15px 40px;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .load-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .filter-controls {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .anime-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            .trending-carousel {
+                padding-left: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .filter-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .anime-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</body>
+</html>

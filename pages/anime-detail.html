@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Details - Watashino Anime</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>私の<span class="highlight">Anime</span></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="animes.html" class="nav-link">Animes</a></li>
+                <li><a href="discover.html" class="nav-link">Discover</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                </button>
+                <button class="login-btn" id="login-btn">Login</button>
+                <button class="signup-btn" id="signup-btn">Sign Up</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Anime Hero Section -->
+    <section class="anime-hero">
+        <div class="hero-background">
+            <img id="anime-banner" src="https://images.unsplash.com/photo-1578662996442-48f103fc96?w=1200&h=600&fit=crop" alt="Anime Banner">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="anime-hero-content">
+                <div class="anime-poster">
+                    <img id="anime-poster" src="https://images.unsplash.com/photo-1578662996442-48f103fc96?w=300&h=400&fit=crop" alt="Anime Poster">
+                    <div class="poster-actions">
+                        <button class="play-anime-btn" onclick="startWatching()">
+                            <i class="fas fa-play"></i>
+                            Watch Now
+                        </button>
+                        <button class="favorite-btn" onclick="toggleFavorite()">
+                            <i class="far fa-heart" id="favorite-icon"></i>
+                        </button>
+                        <button class="bookmark-btn" onclick="toggleWatchlist()">
+                            <i class="fas fa-bookmark" id="bookmark-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="anime-info">
+                    <h1 id="anime-title">Demon Slayer: Kimetsu no Yaiba</h1>
+                    <div class="anime-meta">
+                        <span class="rating">⭐ 8.9</span>
+                        <span class="year">2023</span>
+                        <span class="episodes">26 Episodes</span>
+                        <span class="status">Ongoing</span>
+                    </div>
+                    <div class="anime-genres">
+                        <span class="genre-tag">Action</span>
+                        <span class="genre-tag">Adventure</span>
+                        <span class="genre-tag">Supernatural</span>
+                        <span class="genre-tag">Historical</span>
+                    </div>
+                    <p id="anime-description" class="anime-description">
+                        A young boy becomes a demon slayer to save his sister and avenge his family. 
+                        Tanjiro Kamado joins the Demon Slayer Corps to turn his sister Nezuko back into a human, 
+                        and to hunt down the creature responsible for the murder of his family.
+                    </p>
+                    <div class="anime-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Studio</span>
+                            <span class="stat-value">Ufotable</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Director</span>
+                            <span class="stat-value">Haruo Sotozaki</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Source</span>
+                            <span class="stat-value">Manga</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Player Section -->
+    <section class="video-player-section" id="video-section" style="display: none;">
+        <div class="container">
+            <div class="player-container">
+                <div class="video-player">
+                    <div class="player-wrapper">
+                        <iframe id="video-player" 
+                                src="" 
+                                frameborder="0" 
+                                allowfullscreen
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                        </iframe>
+                        <div class="video-overlay" id="video-overlay">
+                            <div class="player-controls">
+                                <button class="control-btn" id="play-pause-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <div class="progress-container">
+                                    <div class="progress-bar" id="progress-bar">
+                                        <div class="progress-fill" id="progress-fill"></div>
+                                        <div class="progress-handle" id="progress-handle"></div>
+                                    </div>
+                                    <div class="time-display">
+                                        <span id="current-time">00:00</span>
+                                        <span id="duration">00:00</span>
+                                    </div>
+                                </div>
+                                <div class="volume-control">
+                                    <button class="control-btn" id="volume-btn">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                    <div class="volume-slider">
+                                        <input type="range" id="volume-range" min="0" max="100" value="100">
+                                    </div>
+                                </div>
+                                <div class="player-options">
+                                    <button class="control-btn" id="quality-btn">
+                                        <i class="fas fa-cog"></i>
+                                        720p
+                                    </button>
+                                    <button class="control-btn" id="fullscreen-btn">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="episode-sidebar">
+                    <h3>Episodes</h3>
+                    <div class="episodes-list" id="episodes-list">
+                        <!-- Episodes will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anime Content Tabs -->
+    <section class="anime-content">
+        <div class="container">
+            <div class="content-tabs">
+                <button class="tab-btn active" data-tab="episodes">Episodes</button>
+                <button class="tab-btn" data-tab="characters">Characters</button>
+                <button class="tab-btn" data-tab="reviews">Reviews</button>
+                <button class="tab-btn" data-tab="related">Related</button>
+                <button class="tab-btn" data-tab="discussions">Discussions</button>
+            </div>
+
+            <!-- Episodes Tab -->
+            <div class="tab-content active" id="episodes-tab">
+                <div class="episodes-grid">
+                    <div class="season-selector">
+                        <label for="season-select">Season:</label>
+                        <select id="season-select">
+                            <option value="1">Season 1</option>
+                            <option value="2">Season 2</option>
+                            <option value="3">Season 3</option>
+                        </select>
+                    </div>
+                    <div class="episodes-container" id="episodes-container">
+                        <!-- Episodes will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Characters Tab -->
+            <div class="tab-content" id="characters-tab">
+                <div class="characters-grid" id="characters-grid">
+                    <!-- Characters will be populated here -->
+                </div>
+            </div>
+
+            <!-- Reviews Tab -->
+            <div class="tab-content" id="reviews-tab">
+                <div class="reviews-section">
+                    <div class="review-summary">
+                        <div class="rating-overview">
+                            <div class="overall-rating">
+                                <span class="rating-number">8.9</span>
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <p>Based on 15,234 reviews</p>
+                            </div>
+                            <div class="rating-breakdown">
+                                <div class="rating-bar">
+                                    <span>5★</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 65%"></div>
+                                    </div>
+                                    <span>65%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>4★</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 25%"></div>
+                                    </div>
+                                    <span>25%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>3★</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 8%"></div>
+                                    </div>
+                                    <span>8%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>2★</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 1%"></div>
+                                    </div>
+                                    <span>1%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>1★</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" style="width: 1%"></div>
+                                    </div>
+                                    <span>1%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reviews-list" id="reviews-list">
+                        <!-- Reviews will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Tab -->
+            <div class="tab-content" id="related-tab">
+                <div class="related-anime">
+                    <h3>Related Anime</h3>
+                    <div class="related-grid" id="related-grid">
+                        <!-- Related anime will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discussions Tab -->
+            <div class="tab-content" id="discussions-tab">
+                <div class="discussions-section">
+                    <div class="discussion-header">
+                        <h3>Community Discussions</h3>
+                        <button class="create-discussion-btn" onclick="createDiscussion()">
+                            <i class="fas fa-plus"></i>
+                            Start Discussion
+                        </button>
+                    </div>
+                    <div class="discussions-list" id="discussions-list">
+                        <!-- Discussions will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>私の<span class="highlight">Anime</span></h3>
+                    <p>Your ultimate destination for anime streaming and community.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="animes.html">Browse Animes</a></li>
+                        <li><a href="discover.html">Discover</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="#" onclick="openSignupModal()">Join Us</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Watashino Anime. Made with ❤️ for anime lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back!</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <p class="modal-footer">
+                Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join the Community!</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+            </form>
+            <p class="modal-footer">
+                Already have an account? <a href="#" onclick="switchToLogin()">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/animations.js"></script>
+
+    <script>
+        // Anime Detail Manager
+        class AnimeDetailManager {
+            constructor() {
+                this.currentAnime = null;
+                this.currentEpisode = 1;
+                this.currentSeason = 1;
+                this.isPlaying = false;
+                this.isFavorite = false;
+                this.isInWatchlist = false;
+                this.watchProgress = {};
+                this.init();
+            }
+
+            init() {
+                this.loadAnimeFromURL();
+                this.setupEventListeners();
+                this.populateEpisodes();
+                this.populateCharacters();
+                this.populateReviews();
+                this.populateRelatedAnime();
+                this.populateDiscussions();
+                this.initializeVideoPlayer();
+            }
+
+            loadAnimeFromURL() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const animeTitle = urlParams.get('title') || 'Demon Slayer: Kimetsu no Yaiba';
+                
+                // Mock anime data (in real app, this would fetch from API)
+                this.currentAnime = {
+                    title: animeTitle,
+                    rating: 8.9,
+                    year: 2023,
+                    episodes: 26,
+                    status: 'Ongoing',
+                    genres: ['Action', 'Adventure', 'Supernatural', 'Historical'],
+                    description: 'A young boy becomes a demon slayer to save his sister and avenge his family. Tanjiro Kamado joins the Demon Slayer Corps to turn his sister Nezuko back into a human, and to hunt down the creature responsible for the murder of his family.',
+                    studio: 'Ufotable',
+                    director: 'Haruo Sotozaki',
+                    source: 'Manga',
+                    poster: 'https://images.unsplash.com/photo-1578662996442-48f103fc96?w=300&h=400&fit=crop',
+                    banner: 'https://images.unsplash.com/photo-1578662996442-48f103fc96?w=1200&h=600&fit=crop'
+                };
+
+                this.updateAnimeDisplay();
+            }
+
+            updateAnimeDisplay() {
+                document.getElementById('anime-title').textContent = this.currentAnime.title;
+                document.getElementById('anime-description').textContent = this.currentAnime.description;
+                document.getElementById('anime-poster').src = this.currentAnime.poster;
+                document.getElementById('anime-banner').src = this.currentAnime.banner;
+                document.title = `${this.currentAnime.title} - Watashino Anime`;
+            }
+
+            setupEventListeners() {
+                // Tab switching
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const tabId = btn.dataset.tab;
+                        this.switchTab(tabId);
+                    });
+                });
+
+                // Season selector
+                document.getElementById('season-select').addEventListener('change', (e) => {
+                    this.currentSeason = parseInt(e.target.value);
+                    this.populateEpisodes();
+                });
+
+                // Video player controls
+                this.setupVideoControls();
+            }
+
+            switchTab(tabId) {
+                // Remove active class from all tabs and content
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                // Add active class to selected tab and content
+                document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            }
+
+            populateEpisodes() {
+                const episodesContainer = document.getElementById('episodes-container');
+                const episodesList = document.getElementById('episodes-list');
+                const episodes = this.generateEpisodes();
+
+                // Episodes grid
+                episodesContainer.innerHTML = episodes.map((episode, index) => `
+                    <div class="episode-card ${episode.watched ? 'watched' : ''}" onclick="selectEpisode(${episode.number})">
+                        <div class="episode-thumbnail">
+                            <img src="${episode.thumbnail}" alt="Episode ${episode.number}">
+                            <div class="episode-overlay">
+                                <button class="play-episode-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                            ${episode.progress > 0 ? `
+                                <div class="episode-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${episode.progress}%"></div>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="episode-info">
+                            <h4>Episode ${episode.number}: ${episode.title}</h4>
+                            <p class="episode-description">${episode.description}</p>
+                            <div class="episode-meta">
+                                <span class="episode-duration">${episode.duration}</span>
+                                <span class="episode-release">${episode.releaseDate}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Episodes sidebar
+                episodesList.innerHTML = episodes.map((episode, index) => `
+                    <div class="episode-item ${episode.number === this.currentEpisode ? 'active' : ''}" onclick="selectEpisode(${episode.number})">
+                        <div class="episode-number">${episode.number}</div>
+                        <div class="episode-details">
+                            <h5>${episode.title}</h5>
+                            <span class="episode-duration">${episode.duration}</span>
+                        </div>
+                        ${episode.watched ? '<i class="fas fa-check episode-watched-icon"></i>' : ''}
+                    </div>
+                `).join('');
+            }
+
+            generateEpisodes() {
+                const episodes = [];
+                const episodeCount = this.currentSeason === 1 ? 26 : this.currentSeason === 2 ? 12 : 11;
+                
+                for (let i = 1; i <= episodeCount; i++) {
+                    episodes.push({
+                        number: i,
+                        title: `The Path Forward`,
+                        description: `Episode ${i} description goes here...`,
+                        duration: '23:45',
+                        thumbnail: `https://images.unsplash.com/photo-1578662996442-48f103fc96?w=300&h=200&fit=crop&crop=entropy&q=80&seed=${i}`,
+                        releaseDate: '2024-01-15',
+                        watched: i <= 5, // First 5 episodes watched
+                        progress: i <= 5 ? 100 : i === 6 ? 45 : 0,
+                        videoUrl: `https://drive.google.com/file/d/mock-episode-${i}/preview` // Mock Google Drive URL
+                    });
+                }
+                
+                return episodes;
+            }
+
+            populateCharacters() {
+                const charactersGrid = document.getElementById('characters-grid');
+                const characters = [
+                    { name: 'Tanjiro Kamado', role: 'Main Character', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face' },
+                    { name: 'Nezuko Kamado', role: 'Demon Sister', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop&crop=face' },
+                    { name: 'Zenitsu Agatsuma', role: 'Thunder Breathing', image: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&h=200&fit=crop&crop=face' },
+                    { name: 'Inosuke Hashibira', role: 'Beast Breathing', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face' }
+                ];
+
+                charactersGrid.innerHTML = characters.map(character => `
+                    <div class="character-card">
+                        <img src="${character.image}" alt="${character.name}">
+                        <div class="character-info">
+                            <h4>${character.name}</h4>
+                            <p>${character.role}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            populateReviews() {
+                const reviewsList = document.getElementById('reviews-list');
+                const reviews = [
+                    {
+                        user: 'AnimeEnthusiast2024',
+                        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=50&h=50&fit=crop&crop=face',
+                        rating: 5,
+                        date: '2024-01-15',
+                        content: 'Absolutely stunning animation and incredible story. Ufotable has outdone themselves!'
+                    },
+                    {
+                        user: 'MangaReader99',
+                        avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b740?w=50&h=50&fit=crop&crop=face',
+                        rating: 4,
+                        date: '2024-01-12',
+                        content: 'Great adaptation of the manga. The fight scenes are phenomenal.'
+                    }
+                ];
+
+                reviewsList.innerHTML = reviews.map(review => `
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="${review.avatar}" alt="${review.user}" class="review-avatar">
+                            <div class="review-user-info">
+                                <h5>${review.user}</h5>
+                                <div class="review-rating">
+                                    ${[...Array(5)].map((_, i) => 
+                                        `<i class="fas fa-star ${i < review.rating ? 'filled' : ''}"></i>`
+                                    ).join('')}
+                                </div>
+                                <span class="review-date">${review.date}</span>
+                            </div>
+                        </div>
+                        <p class="review-content">${review.content}</p>
+                        <div class="review-actions">
+                            <button class="review-action-btn">
+                                <i class="fas fa-thumbs-up"></i> Helpful (12)
+                            </button>
+                            <button class="review-action-btn">
+                                <i class="fas fa-reply"></i> Reply
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            populateRelatedAnime() {
+                const relatedGrid = document.getElementById('related-grid');
+                const related = [
+                    { title: 'Jujutsu Kaisen', image: 'https://via.placeholder.com/200x280/32cd32/ffffff?text=JJK', rating: 9.1 },
+                    { title: 'Attack on Titan', image: 'https://via.placeholder.com/200x280/4169e1/ffffff?text=AOT', rating: 9.5 },
+                    { title: 'My Hero Academia', image: 'https://via.placeholder.com/200x280/4caf50/ffffff?text=MHA', rating: 8.7 },
+                    { title: 'Chainsaw Man', image: 'https://via.placeholder.com/200x280/ff1744/ffffff?text=CSM', rating: 8.9 }
+                ];
+
+                relatedGrid.innerHTML = related.map(anime => `
+                    <div class="related-anime-card" onclick="watchAnime('${anime.title}')">
+                        <img src="${anime.image}" alt="${anime.title}">
+                        <div class="related-info">
+                            <h4>${anime.title}</h4>
+                            <span class="rating">⭐ ${anime.rating}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            populateDiscussions() {
+                const discussionsList = document.getElementById('discussions-list');
+                const discussions = [
+                    {
+                        title: 'Episode 12 Discussion - What did you think?',
+                        author: 'AnimeFan123',
+                        replies: 45,
+                        lastReply: '2 hours ago',
+                        pinned: true
+                    },
+                    {
+                        title: 'Theory: The connection to the original series',
+                        author: 'TheoryMaster',
+                        replies: 23,
+                        lastReply: '5 hours ago',
+                        pinned: false
+                    }
+                ];
+
+                discussionsList.innerHTML = discussions.map(discussion => `
+                    <div class="discussion-card ${discussion.pinned ? 'pinned' : ''}">
+                        ${discussion.pinned ? '<div class="pin-indicator"><i class="fas fa-thumbtack"></i> Pinned</div>' : ''}
+                        <div class="discussion-content">
+                            <h4>${discussion.title}</h4>
+                            <div class="discussion-meta">
+                                <span>by ${discussion.author}</span>
+                                <span>${discussion.replies} replies</span>
+                                <span>Last reply: ${discussion.lastReply}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            initializeVideoPlayer() {
+                // Initialize video player functionality
+                this.setupVideoControls();
+            }
+
+            setupVideoControls() {
+                const playPauseBtn = document.getElementById('play-pause-btn');
+                const progressBar = document.getElementById('progress-bar');
+                const volumeBtn = document.getElementById('volume-btn');
+                const volumeRange = document.getElementById('volume-range');
+                const fullscreenBtn = document.getElementById('fullscreen-btn');
+
+                if (playPauseBtn) {
+                    playPauseBtn.addEventListener('click', () => this.togglePlayPause());
+                }
+
+                if (volumeBtn) {
+                    volumeBtn.addEventListener('click', () => this.toggleMute());
+                }
+
+                if (volumeRange) {
+                    volumeRange.addEventListener('input', (e) => this.setVolume(e.target.value));
+                }
+
+                if (fullscreenBtn) {
+                    fullscreenBtn.addEventListener('click', () => this.toggleFullscreen());
+                }
+            }
+
+            togglePlayPause() {
+                const playPauseBtn = document.getElementById('play-pause-btn');
+                const icon = playPauseBtn.querySelector('i');
+                
+                this.isPlaying = !this.isPlaying;
+                
+                if (this.isPlaying) {
+                    icon.className = 'fas fa-pause';
+                } else {
+                    icon.className = 'fas fa-play';
+                }
+            }
+
+            toggleMute() {
+                const volumeBtn = document.getElementById('volume-btn');
+                const icon = volumeBtn.querySelector('i');
+                
+                if (icon.className.includes('volume-up')) {
+                    icon.className = 'fas fa-volume-mute';
+                } else {
+                    icon.className = 'fas fa-volume-up';
+                }
+            }
+
+            setVolume(value) {
+                // Set video volume
+                console.log('Setting volume to:', value);
+            }
+
+            toggleFullscreen() {
+                const playerContainer = document.querySelector('.video-player');
+                
+                if (!document.fullscreenElement) {
+                    playerContainer.requestFullscreen().catch(err => {
+                        console.log('Error attempting to enable fullscreen:', err);
+                    });
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Global functions
+        function startWatching() {
+            if (!window.authManager?.isLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+
+            const videoSection = document.getElementById('video-section');
+            videoSection.style.display = 'block';
+            videoSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Load the current episode
+            selectEpisode(window.animeManager.currentEpisode);
+        }
+
+        function selectEpisode(episodeNumber) {
+            if (!window.authManager?.isLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+
+            window.animeManager.currentEpisode = episodeNumber;
+            
+            // Update episode selection in sidebar
+            document.querySelectorAll('.episode-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.episode-item:nth-child(${episodeNumber})`).classList.add('active');
+            
+            // Load video (mock Google Drive integration)
+            const videoPlayer = document.getElementById('video-player');
+            videoPlayer.src = `https://drive.google.com/file/d/mock-episode-${episodeNumber}/preview`;
+            
+            // Track watch progress
+            if (window.authManager) {
+                window.authManager.trackWatchProgress(window.animeManager.currentAnime.title, episodeNumber);
+            }
+            
+            // Show video section
+            document.getElementById('video-section').style.display = 'block';
+        }
+
+        function toggleFavorite() {
+            if (!window.authManager?.isLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+
+            const favoriteIcon = document.getElementById('favorite-icon');
+            window.animeManager.isFavorite = !window.animeManager.isFavorite;
+            
+            if (window.animeManager.isFavorite) {
+                favoriteIcon.className = 'fas fa-heart';
+                favoriteIcon.style.color = '#ff6b6b';
+                if (window.authManager) {
+                    window.authManager.showNotification('Added to favorites!', 'success');
+                }
+            } else {
+                favoriteIcon.className = 'far fa-heart';
+                favoriteIcon.style.color = '';
+                if (window.authManager) {
+                    window.authManager.showNotification('Removed from favorites', 'info');
+                }
+            }
+        }
+
+        function toggleWatchlist() {
+            if (!window.authManager?.isLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+
+            const bookmarkIcon = document.getElementById('bookmark-icon');
+            window.animeManager.isInWatchlist = !window.animeManager.isInWatchlist;
+            
+            if (window.animeManager.isInWatchlist) {
+                bookmarkIcon.style.color = '#4ecdc4';
+                if (window.authManager) {
+                    window.authManager.showNotification('Added to watchlist!', 'success');
+                }
+            } else {
+                bookmarkIcon.style.color = '';
+                if (window.authManager) {
+                    window.authManager.showNotification('Removed from watchlist', 'info');
+                }
+            }
+        }
+
+        function watchAnime(animeTitle) {
+            window.location.href = `anime-detail.html?title=${encodeURIComponent(animeTitle)}`;
+        }
+
+        function createDiscussion() {
+            if (!window.authManager?.isLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+
+            // Open discussion creation modal (would be implemented)
+            if (window.authManager) {
+                window.authManager.showNotification('Discussion creation coming soon!', 'info');
+            }
+        }
+
+        // Initialize anime detail manager
+        document.addEventListener('DOMContentLoaded', () => {
+            window.animeManager = new AnimeDetailManager();
+        });
+    </script>
+
+    <style>
+        .anime-hero {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .anime-hero-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+            margin-top: 80px;
+        }
+
+        .anime-poster {
+            position: relative;
+        }
+
+        .anime-poster img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .poster-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .play-anime-btn {
+            flex: 1;
+            padding: 15px;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .play-anime-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .favorite-btn, .bookmark-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .favorite-btn:hover, .bookmark-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-color);
+        }
+
+        .anime-info {
+            color: white;
+            padding-top: 20px;
+        }
+
+        .anime-info h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .anime-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .anime-meta span {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+        }
+
+        .anime-genres {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .genre-tag {
+            padding: 6px 12px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .anime-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .anime-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Video Player Styles */
+        .video-player-section {
+            padding: 40px 0;
+            background: var(--bg-color);
+        }
+
+        .player-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+        }
+
+        .video-player {
+            position: relative;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .player-wrapper {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        }
+
+        .player-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-player:hover .video-overlay {
+            opacity: 1;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .progress-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 3px;
+            transition: width 0.1s ease;
+        }
+
+        .progress-handle {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .time-display {
+            font-size: 0.9rem;
+            min-width: 80px;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-slider input {
+            width: 80px;
+        }
+
+        .player-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .episode-sidebar {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .episode-sidebar h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .episodes-list .episode-item:not(:last-child) {
+            margin-bottom: 10px;
+        }
+
+        .episode-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .episode-item:hover,
+        .episode-item.active {
+            background: var(--bg-color);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .episode-number {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .episode-details {
+            flex: 1;
+        }
+
+        .episode-details h5 {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .episode-duration {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .episode-watched-icon {
+            color: #4caf50;
+        }
+
+        /* Content Tabs */
+        .content-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .episodes-grid {
+            padding: 20px 0;
+        }
+
+        .season-selector {
+            margin-bottom: 30px;
+        }
+
+        .season-selector select {
+            padding: 10px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            color: var(--text-color);
+        }
+
+        .episodes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .episode-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .episode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .episode-card.watched {
+            border: 2px solid #4caf50;
+        }
+
+        .episode-thumbnail {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .episode-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .episode-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .episode-card:hover .episode-overlay {
+            opacity: 1;
+        }
+
+        .play-episode-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-episode-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .episode-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .episode-progress .progress-bar {
+            height: 100%;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .episode-progress .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+        }
+
+        .episode-info {
+            padding: 20px;
+        }
+
+        .episode-info h4 {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .episode-description {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .episode-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Characters Grid */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .character-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow-color);
+        }
+
+        .character-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .character-info {
+            padding: 20px;
+        }
+
+        .character-info h4 {
+            margin-bottom: 8px;
+        }
+
+        .character-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Reviews Section */
+        .review-summary {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .rating-overview {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .overall-rating {
+            text-align: center;
+        }
+
+        .rating-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .rating-stars {
+            margin: 10px 0;
+            color: #ffd700;
+        }
+
+        .rating-breakdown .rating-bar:not(:last-child) {
+            margin-bottom: 10px;
+        }
+
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .rating-bar span:first-child {
+            min-width: 30px;
+            font-size: 0.9rem;
+        }
+
+        .bar-container {
+            flex: 1;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 0.8s ease;
+        }
+
+        .rating-bar span:last-child {
+            min-width: 40px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .reviews-list .review-card:not(:last-child) {
+            margin-bottom: 20px;
+        }
+
+        .review-card {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .review-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .review-user-info h5 {
+            margin-bottom: 5px;
+        }
+
+        .review-rating {
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+
+        .review-rating .filled {
+            color: #ffd700;
+        }
+
+        .review-rating i:not(.filled) {
+            color: var(--border-color);
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .review-content {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .review-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .review-action-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .review-action-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* Related Anime */
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .related-anime-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .related-anime-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow-color);
+        }
+
+        .related-anime-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .related-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .related-info h4 {
+            margin-bottom: 8px;
+        }
+
+        .related-info .rating {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Discussions */
+        .discussion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .create-discussion-btn {
+            padding: 12px 20px;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .create-discussion-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .discussions-list .discussion-card:not(:last-child) {
+            margin-bottom: 15px;
+        }
+
+        .discussion-card {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .discussion-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px var(--shadow-color);
+        }
+
+        .discussion-card.pinned {
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .pin-indicator {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .discussion-content h4 {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .discussion-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .anime-hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .anime-poster {
+                max-width: 250px;
+                margin: 0 auto;
+            }
+
+            .anime-info h1 {
+                font-size: 2rem;
+            }
+
+            .player-container {
+                grid-template-columns: 1fr;
+            }
+
+            .episode-sidebar {
+                order: -1;
+                max-height: 300px;
+            }
+
+            .episodes-container {
+                grid-template-columns: 1fr;
+            }
+
+            .characters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .related-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .rating-overview {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</body>
+</html>
